@@ -4,6 +4,7 @@
 ; A perk gained as a companion joins is listed too, so it can be switched off before they leave.
 ;   CPS_MP = perk, CPS_MC = companion, CPS_MS = 1 being kept / 2 only listed so far / 0 replaced by an upgrade
 ;   _CPSModOn = MCM toggle (all saved with the game). *_CPSModNm / *_CPSModSt = MCM name and visibility.
+;   *_CPSModIn = MCM hover text, with the full name of the mod.
 ;   *_CPSModPg = which MCM pages have anything on them. 7 pages of 24, as the MCM allows 10 pages per mod.
 int iRow
 int iSlot
@@ -13,6 +14,7 @@ int iShow
 int iSeen
 int iPage
 int iNext
+int iSource
 float fJoin
 float fStep
 float fLeft
@@ -23,6 +25,8 @@ ref rGone
 ref rTeam
 array_var aTeam
 string_var sLabel
+string_var sTitle
+string_var sFrom
 
 Begin Function {}
 	if eval player.AuxVarGetFlt "*_CPSDyn"
@@ -168,6 +172,7 @@ Begin Function {}
 		iShow = 0
 		iHere = 0
 		sLabel = " "
+		sTitle = " "
 		; The perk is empty if its mod was uninstalled
 		if eval rPerk
 			iShow = (player.AuxVarGetFlt "CPS_MS" iSlot) > 0
@@ -177,6 +182,26 @@ Begin Function {}
 				iHere = (rComp.GetPlayerTeammate) && (rComp.GetDead == 0)
 			endif
 		endif
+		if eval iShow
+			; Say which mod it is from. The companion's mod is used when the perk is from the base game.
+			iSource = GetSourceModIndex rPerk
+			if eval rComp && (iSource == 0)
+				iSource = GetSourceModIndex rComp
+				if eval iSource == 255
+					iSource = 0
+				endif
+			endif
+			sFrom = GetModName iSource 1
+			player.AuxVarSetStr "*_CPSModIn" ("From " + sFrom + ". Keep this mod companion's perk. This choice is stored in your save.") iSlot
+			sFrom = GetModName iSource
+			; Long names would run into the On/Off text
+			if eval (Sv_Length sFrom) > 24
+				sFrom = sFrom[0:21] + ".."
+			endif
+			sTitle = sLabel + " (" + sFrom + ")"
+		else
+			player.AuxVarSetStr "*_CPSModIn" " " iSlot
+		endif
 		if eval iSlot >= iNext
 			iPage += 1
 			iNext += 24
@@ -185,7 +210,7 @@ Begin Function {}
 			player.AuxVarSetFlt "*_CPSModPg" 1 iPage
 		endif
 		player.AuxVarSetFlt "*_CPSModSt" iShow iSlot
-		player.AuxVarSetStr "*_CPSModNm" (sLabel) iSlot
+		player.AuxVarSetStr "*_CPSModNm" (sTitle) iSlot
 		if eval iShow && (iHere == 0) && (player.AuxVarGetFlt "CPS_MS" iSlot) == 1
 			if eval player.AuxVarGetFlt "_CPSModOn" iSlot
 				if eval player.HasPerk rPerk == 0
@@ -202,5 +227,5 @@ Begin Function {}
 	loop
 
 	aTeam = Ar_Null
-	sv_Destruct sLabel
+	sv_Destruct sLabel sTitle sFrom
 End

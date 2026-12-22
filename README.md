@@ -68,7 +68,7 @@ Every companion has an on/off switch in the MCM, all on by default. With a switc
 
 Perks from mod companions are kept automatically. If a perk is removed as a companion leaves or dies, it is given back. This relies on the companion using the game's normal teammate system. For exceptions, use the `[Exclude]` and `[AlwaysKeep]` lists in the INI, by perk name.
 
-Each mod companion perk is added to the **Perks: Mods** page in the MCM when you recruit them, so you can switch it off before they leave. Companions you had already recruited before installing this mod are added when they leave. More pages appear as the list grows, up to 168 perks, and your choices are stored in the save.
+Each mod companion perk is added to the **Perks: Mods** page in the MCM when you recruit them, labelled with the mod it came from, so you can switch it off before they leave. Companions you had already recruited before installing this mod are added when they leave. More pages appear as the list grows, up to 168 perks, and your choices are stored in the save.
 
 ### Tested mod companions
 
@@ -77,10 +77,10 @@ Mod companions are detected as you play, so there is no fixed list. These 62 per
 * **A World of Pain (Fallout 3)**: The Warden, Vonda
 * **Antagonizer Companion**: Tanya Christoff
 * **Bad Mothafucka**: Bad Mothafucka
+* **Beyond Boulder Dome**: Deadpan, Emaciated Cat
 * **Coral Fang - RAIDER Companion Mod**: Harli
 * **Cure For The Twitch - FIEND Companion Mod**: Twitch
 * **Delilah - Mojave MD**: Delilah
-* **Dome City (domecity.esm)**: Deadpan, Emaciated Cat
 * **Eliza**: Eliza
 * **Fallout: New California**: ALPHA, B-6-RK
 * **Into The Deep**: Coco

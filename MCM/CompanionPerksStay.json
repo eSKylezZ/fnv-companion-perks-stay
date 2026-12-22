@@ -589,7 +589,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 0,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -618,7 +623,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 1,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -647,7 +657,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 2,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -676,7 +691,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 3,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -705,7 +725,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 4,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -734,7 +759,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 5,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -763,7 +793,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 6,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -792,7 +827,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 7,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -821,7 +861,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 8,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -850,7 +895,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 9,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -879,7 +929,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 10,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -908,7 +963,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 11,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -937,7 +997,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 12,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -966,7 +1031,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 13,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -995,7 +1065,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 14,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1024,7 +1099,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 15,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1053,7 +1133,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 16,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1082,7 +1167,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 17,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1111,7 +1201,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 18,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1140,7 +1235,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 19,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1169,7 +1269,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 20,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1198,7 +1303,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 21,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1227,7 +1337,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 22,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1256,7 +1371,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 23,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1298,7 +1418,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 24,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1327,7 +1452,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 25,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1356,7 +1486,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 26,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1385,7 +1520,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 27,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1414,7 +1554,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 28,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1443,7 +1588,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 29,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1472,7 +1622,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 30,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1501,7 +1656,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 31,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1530,7 +1690,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 32,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1559,7 +1724,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 33,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1588,7 +1758,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 34,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1617,7 +1792,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 35,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1646,7 +1826,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 36,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1675,7 +1860,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 37,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1704,7 +1894,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 38,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1733,7 +1928,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 39,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1762,7 +1962,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 40,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1791,7 +1996,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 41,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1820,7 +2030,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 42,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1849,7 +2064,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 43,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1878,7 +2098,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 44,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1907,7 +2132,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 45,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1936,7 +2166,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 46,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -1965,7 +2200,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 47,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2013,7 +2253,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 48,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2042,7 +2287,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 49,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2071,7 +2321,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 50,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2100,7 +2355,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 51,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2129,7 +2389,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 52,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2158,7 +2423,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 53,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2187,7 +2457,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 54,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2216,7 +2491,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 55,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2245,7 +2525,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 56,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2274,7 +2559,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 57,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2303,7 +2593,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 58,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2332,7 +2627,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 59,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2361,7 +2661,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 60,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2390,7 +2695,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 61,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2419,7 +2729,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 62,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2448,7 +2763,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 63,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2477,7 +2797,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 64,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2506,7 +2831,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 65,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2535,7 +2865,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 66,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2564,7 +2899,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 67,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2593,7 +2933,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 68,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2622,7 +2967,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 69,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2651,7 +3001,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 70,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2680,7 +3035,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 71,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2728,7 +3088,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 72,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2757,7 +3122,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 73,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2786,7 +3156,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 74,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2815,7 +3190,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 75,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2844,7 +3224,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 76,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2873,7 +3258,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 77,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2902,7 +3292,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 78,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2931,7 +3326,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 79,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2960,7 +3360,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 80,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -2989,7 +3394,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 81,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3018,7 +3428,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 82,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3047,7 +3462,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 83,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3076,7 +3496,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 84,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3105,7 +3530,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 85,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3134,7 +3564,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 86,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3163,7 +3598,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 87,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3192,7 +3632,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 88,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3221,7 +3666,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 89,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3250,7 +3700,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 90,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3279,7 +3734,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 91,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3308,7 +3768,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 92,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3337,7 +3802,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 93,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3366,7 +3836,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 94,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3395,7 +3870,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 95,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3443,7 +3923,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 96,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3472,7 +3957,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 97,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3501,7 +3991,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 98,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3530,7 +4025,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 99,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3559,7 +4059,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 100,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3588,7 +4093,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 101,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3617,7 +4127,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 102,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3646,7 +4161,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 103,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3675,7 +4195,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 104,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3704,7 +4229,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 105,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3733,7 +4263,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 106,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3762,7 +4297,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 107,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3791,7 +4331,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 108,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3820,7 +4365,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 109,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3849,7 +4399,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 110,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3878,7 +4433,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 111,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3907,7 +4467,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 112,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3936,7 +4501,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 113,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3965,7 +4535,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 114,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -3994,7 +4569,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 115,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4023,7 +4603,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 116,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4052,7 +4637,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 117,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4081,7 +4671,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 118,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4110,7 +4705,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 119,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4158,7 +4758,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 120,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4187,7 +4792,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 121,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4216,7 +4826,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 122,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4245,7 +4860,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 123,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4274,7 +4894,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 124,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4303,7 +4928,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 125,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4332,7 +4962,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 126,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4361,7 +4996,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 127,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4390,7 +5030,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 128,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4419,7 +5064,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 129,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4448,7 +5098,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 130,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4477,7 +5132,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 131,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4506,7 +5166,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 132,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4535,7 +5200,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 133,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4564,7 +5234,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 134,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4593,7 +5268,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 135,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4622,7 +5302,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 136,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4651,7 +5336,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 137,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4680,7 +5370,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 138,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4709,7 +5404,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 139,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4738,7 +5438,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 140,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4767,7 +5472,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 141,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4796,7 +5506,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 142,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4825,7 +5540,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 143,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4873,7 +5593,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 144,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4902,7 +5627,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 145,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4931,7 +5661,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 146,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4960,7 +5695,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 147,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -4989,7 +5729,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 148,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5018,7 +5763,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 149,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5047,7 +5797,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 150,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5076,7 +5831,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 151,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5105,7 +5865,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 152,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5134,7 +5899,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 153,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5163,7 +5933,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 154,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5192,7 +5967,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 155,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5221,7 +6001,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 156,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5250,7 +6035,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 157,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5279,7 +6069,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 158,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5308,7 +6103,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 159,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5337,7 +6137,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 160,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5366,7 +6171,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 161,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5395,7 +6205,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 162,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5424,7 +6239,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 163,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5453,7 +6273,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 164,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5482,7 +6307,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 165,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5511,7 +6341,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 166,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",
@@ -5540,7 +6375,12 @@
 					},
 					"type": 1,
 					"enable": 1,
-					"mouse": "Keep this mod companion's perk. This choice is stored in your save.",
+					"mouse": {
+						"form": "PlayerRef",
+						"auxVar": "*_CPSModIn",
+						"key": 167,
+						"default": "Keep this mod companion's perk. This choice is stored in your save."
+					},
 					"vars": [
 						{
 							"form": "PlayerRef",

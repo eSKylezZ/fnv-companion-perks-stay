@@ -41,6 +41,7 @@ player.AuxVarErase "*CPS_DC"
 player.AuxVarErase "*_CPSKeep"
 player.AuxVarErase "*_CPSModNm"
 player.AuxVarErase "*_CPSModSt"
+player.AuxVarErase "*_CPSModIn"
 player.AuxVarErase "*_CPSModPg"
 player.AuxVarSetFlt "*CPS_QW" 0
 player.AuxVarSetFlt "*CPS_DP" 0
