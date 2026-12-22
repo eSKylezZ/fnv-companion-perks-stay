@@ -1,0 +1,24 @@
+; Adds one row to the table of known companion perks, and loads its on/off setting.
+; iKeep is the toggle's position in "*_CPSKeep". It must match the MCM file and go up by one per call.
+; Rows for games or DLC that are not installed get a toggle but no table entry.
+ref rComp
+ref rPerk
+int iKeep
+string_var sKey
+string_var sFlag
+string_var sLabel
+float fKeep
+
+Begin Function {rComp, rPerk, iKeep, sKey, sFlag, sLabel}
+	fKeep = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") ("Retain:" + sKey) 1
+	player.AuxVarSetFlt "*_CPSKeep" fKeep iKeep
+	if eval rComp && rPerk
+		player.AuxVarSetRef "*CPS_KC" rComp -1
+		player.AuxVarSetRef "*CPS_KP" rPerk -1
+		player.AuxVarSetFlt "*CPS_KI" iKeep -1
+		player.AuxVarSetStr "*CPS_KF" (sFlag) -1
+		player.AuxVarSetStr "*CPS_KL" (sLabel) -1
+		player.AuxVarSetRef "*CPS_KN" rPerk -1
+	endif
+	sv_Destruct sKey sFlag sLabel
+End

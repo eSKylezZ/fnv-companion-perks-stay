@@ -1,0 +1,44 @@
+; Raul's Full Maintenance replaces Regular Maintenance. Never hold both, or their effects stack.
+ref rRaul
+int iWant
+int iHired
+
+Begin Function {}
+	rRaul = GetFormFromMod "FalloutNV.esm" "E6105"
+	if eval rRaul == 0
+		return
+	endif
+	iHired = rRaul.GetPlayerTeammate
+	iWant = player.AuxVarGetFlt "*_CPSKeep" 7
+
+	; Full Maintenance
+	if eval player.HasPerk FullMaintenance
+		player.AuxVarSetFlt "CPS_RF" 1
+		if eval (iWant == 0) && (iHired == 0)
+			player.RemovePerk FullMaintenance
+		endif
+	elseif eval (player.AuxVarGetFlt "CPS_RF") && (iWant || iHired)
+		player.AddPerk FullMaintenance
+		if eval player.AuxVarGetFlt "*_CPSMsg"
+			MessageEx "Perk retained: Raul - Full Maintenance"
+		endif
+	endif
+
+	; Regular Maintenance. CPS_RF means the upgrade was earned, even while it is switched off.
+	if eval player.AuxVarGetFlt "CPS_RF"
+		player.AuxVarSetFlt "CPS_RR" 0
+		if eval player.HasPerk RegularMaintenance
+			player.RemovePerk RegularMaintenance
+		endif
+	elseif eval player.HasPerk RegularMaintenance
+		player.AuxVarSetFlt "CPS_RR" 1
+		if eval (iWant == 0) && (iHired == 0)
+			player.RemovePerk RegularMaintenance
+		endif
+	elseif eval (player.AuxVarGetFlt "CPS_RR") && (iWant || iHired)
+		player.AddPerk RegularMaintenance
+		if eval player.AuxVarGetFlt "*_CPSMsg"
+			MessageEx "Perk retained: Raul - Regular Maintenance"
+		endif
+	endif
+End

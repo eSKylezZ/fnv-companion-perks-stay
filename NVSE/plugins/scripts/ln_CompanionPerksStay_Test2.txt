@@ -1,0 +1,21 @@
+; ln_CompanionPerksStay_Test2.txt
+; Second half of the test, for 2.0 features. Runs with bTestMode = 1, from 20 to 80 seconds after loading.
+; Writes to the same results file. Assumes the default check interval.
+; WARNING: do not save afterwards.
+
+if eval (GetINIFloat "Testing:bTestMode" "CompanionPerksStay.ini") == 0
+    return
+endif
+SetINIString "Extra:Status" "Started, not finished" "CompanionPerksStay_TestResults.ini"
+CallAfterSeconds 20 (CompileScript "CompanionPerksStay\TestStep.gek") 0 1
+CallAfterSeconds 26 (CompileScript "CompanionPerksStay\TestStep.gek") 0 2
+CallAfterSeconds 32 (CompileScript "CompanionPerksStay\TestStep.gek") 0 3
+CallAfterSeconds 36 (CompileScript "CompanionPerksStay\TestStep.gek") 0 4
+CallAfterSeconds 40 (CompileScript "CompanionPerksStay\TestStep.gek") 0 5
+CallAfterSeconds 44 (CompileScript "CompanionPerksStay\TestStep.gek") 0 6
+CallAfterSeconds 54 (CompileScript "CompanionPerksStay\TestStep.gek") 0 7
+CallAfterSeconds 59 (CompileScript "CompanionPerksStay\TestStep.gek") 0 8
+CallAfterSeconds 63 (CompileScript "CompanionPerksStay\TestStep.gek") 0 9
+CallAfterSeconds 67 (CompileScript "CompanionPerksStay\TestStep.gek") 0 10
+CallAfterSeconds 74 (CompileScript "CompanionPerksStay\TestStep.gek") 0 11
+CallAfterSeconds 80 (CompileScript "CompanionPerksStay\TestStep.gek") 0 12

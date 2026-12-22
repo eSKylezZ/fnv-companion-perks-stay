@@ -1,0 +1,18 @@
+; Gives an earned quest perk back if something removes it.
+ref rPerk
+string_var sFlag
+string_var sLabel
+
+Begin Function {rPerk, sFlag, sLabel}
+	if eval rPerk
+		if eval player.HasPerk rPerk
+			player.AuxVarSetFlt (sFlag) 1
+		elseif eval player.AuxVarGetFlt (sFlag)
+			player.AddPerk rPerk
+			if eval player.AuxVarGetFlt "*_CPSMsg"
+				MessageEx "Perk retained: %z" sLabel
+			endif
+		endif
+	endif
+	sv_Destruct sFlag sLabel
+End

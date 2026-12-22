@@ -1,0 +1,21 @@
+; Personal quest perks. The game itself never removes these on dismissal, so they have no toggle.
+ref rCam
+
+Begin Function {}
+	Call (CompileScript "CompanionPerksStay\KeepQuest.gek") HandOfVengeance "CPS_CV" "Cass - Hand of Vengeance"
+	Call (CompileScript "CompanionPerksStay\KeepQuest.gek") BondsOfSteel "CPS_VB" "Veronica - Bonds of Steel"
+	Call (CompileScript "CompanionPerksStay\KeepQuest.gek") CauselessRebel "CPS_VC" "Veronica - Causeless Rebel"
+	Call (CompileScript "CompanionPerksStay\KeepQuest.gek") OldVaquero "CPS_RO" "Raul - Old Vaquero"
+	rCam = GetFormFromMod "LonesomeRoad.esm" "C61F"
+	Call (CompileScript "CompanionPerksStay\KeepQuest.gek") rCam "CPS_EL" "ED-E (LR) - Camarader-E"
+
+	; Hand of Vengeance replaces Calm Heart, unless the both-paths cheat gave one of them
+	if eval (player.HasPerk HandOfVengeance) && (player.AuxVarGetFlt "CPS_XC" == 0)
+		player.AuxVarSetFlt "CPS_CC" 0
+		if eval player.HasPerk CalmHeart
+			player.RemovePerk CalmHeart
+		endif
+	else
+		Call (CompileScript "CompanionPerksStay\KeepQuest.gek") CalmHeart "CPS_CC" "Cass - Calm Heart"
+	endif
+End

@@ -1,0 +1,82 @@
+; Optional cheat, off by default. Once one of a companion's quest perks is earned,
+; also gives the perk from the path not taken. Turning it off takes back only what it gave.
+int iCheat
+int iGiven
+
+Begin Function {}
+	iCheat = player.AuxVarGetFlt "*_CPSCht"
+
+	; Raul. CPS_XR: 1 = FullMaintenance came from the cheat, 2 = OldVaquero did
+	iGiven = player.AuxVarGetFlt "CPS_XR"
+	if eval iCheat
+		if eval iGiven == 0
+			if eval (player.HasPerk OldVaquero) && (player.HasPerk FullMaintenance == 0)
+				player.AuxVarSetFlt "CPS_XR" 1
+				player.AuxVarSetFlt "CPS_RF" 1
+				player.AddPerk FullMaintenance
+			elseif eval (player.HasPerk FullMaintenance) && (player.HasPerk OldVaquero == 0)
+				player.AuxVarSetFlt "CPS_XR" 2
+				player.AuxVarSetFlt "CPS_RO" 1
+				player.AddPerk OldVaquero
+			endif
+		endif
+	elseif eval iGiven == 1
+		player.AuxVarSetFlt "CPS_XR" 0
+		player.AuxVarSetFlt "CPS_RF" 0
+		player.RemovePerk FullMaintenance
+		; Full Maintenance had replaced this one
+		player.AuxVarSetFlt "CPS_RR" 1
+	elseif eval iGiven == 2
+		player.AuxVarSetFlt "CPS_XR" 0
+		player.AuxVarSetFlt "CPS_RO" 0
+		player.RemovePerk OldVaquero
+	endif
+
+	; Cass. CPS_XC: 1 = CalmHeart came from the cheat, 2 = HandOfVengeance did
+	iGiven = player.AuxVarGetFlt "CPS_XC"
+	if eval iCheat
+		if eval iGiven == 0
+			if eval (player.HasPerk HandOfVengeance) && (player.HasPerk CalmHeart == 0)
+				player.AuxVarSetFlt "CPS_XC" 1
+				player.AuxVarSetFlt "CPS_CC" 1
+				player.AddPerk CalmHeart
+			elseif eval (player.HasPerk CalmHeart) && (player.HasPerk HandOfVengeance == 0)
+				player.AuxVarSetFlt "CPS_XC" 2
+				player.AuxVarSetFlt "CPS_CV" 1
+				player.AddPerk HandOfVengeance
+			endif
+		endif
+	elseif eval iGiven == 1
+		player.AuxVarSetFlt "CPS_XC" 0
+		player.AuxVarSetFlt "CPS_CC" 0
+		player.RemovePerk CalmHeart
+	elseif eval iGiven == 2
+		player.AuxVarSetFlt "CPS_XC" 0
+		player.AuxVarSetFlt "CPS_CV" 0
+		player.RemovePerk HandOfVengeance
+	endif
+
+	; Veronica. CPS_XV: 1 = BondsOfSteel came from the cheat, 2 = CauselessRebel did
+	iGiven = player.AuxVarGetFlt "CPS_XV"
+	if eval iCheat
+		if eval iGiven == 0
+			if eval (player.HasPerk CauselessRebel) && (player.HasPerk BondsOfSteel == 0)
+				player.AuxVarSetFlt "CPS_XV" 1
+				player.AuxVarSetFlt "CPS_VB" 1
+				player.AddPerk BondsOfSteel
+			elseif eval (player.HasPerk BondsOfSteel) && (player.HasPerk CauselessRebel == 0)
+				player.AuxVarSetFlt "CPS_XV" 2
+				player.AuxVarSetFlt "CPS_VC" 1
+				player.AddPerk CauselessRebel
+			endif
+		endif
+	elseif eval iGiven == 1
+		player.AuxVarSetFlt "CPS_XV" 0
+		player.AuxVarSetFlt "CPS_VB" 0
+		player.RemovePerk BondsOfSteel
+	elseif eval iGiven == 2
+		player.AuxVarSetFlt "CPS_XV" 0
+		player.AuxVarSetFlt "CPS_VC" 0
+		player.RemovePerk CauselessRebel
+	endif
+End

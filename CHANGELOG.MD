@@ -1,5 +1,19 @@
 # Changelog
 
+## Version 2.0
+
+**New:**
+- Mod companion support. Perks from companions the mod does not know about are kept too, by noticing a perk being removed as a companion leaves or dies. No patches or companion lists needed.
+- Perks replaced by an upgrade are left alone, because the companion is still with you when it happens.
+- `[Exclude]` and `[AlwaysKeep]` lists in the INI, for mod companions that need special handling.
+- Optional cheat, off by default: unlock both quest path perks for Raul, Cass and Veronica once you have earned one. Turning it off removes only what it gave you.
+- Choose which perks to keep. The MCM Extender menu now has an on/off switch for every companion, all on by default. Switched off, a perk goes when its companion does, as in the normal game.
+- Mod companion perks get their own menu page, which fills in by itself when you recruit them. More pages appear as the list grows. These choices are stored in your save.
+
+**Changed:**
+- The scripts were rebuilt around one table of companions. The mod now also has files in `NVSE/user_defined_functions`, so copy that folder too if you install by hand.
+- Now needs xNVSE 6.3.0 or newer.
+
 ## Version 1.2
 
 **Bug fixes:**

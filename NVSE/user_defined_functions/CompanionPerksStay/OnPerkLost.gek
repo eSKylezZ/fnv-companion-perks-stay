@@ -1,0 +1,52 @@
+; Runs just before any actor loses a perk. Queues the player's unknown perks for CheckMods.
+ref rLost
+ref rWho
+ref rComp
+int iRow
+int iSkip
+
+Begin Function {rLost}
+	rWho = GetSelf
+	if eval (rWho != PlayerRef) || (player.AuxVarGetFlt "*_CPSDyn" == 0)
+		return
+	endif
+
+	; Skip traits and hidden perks (temporary effects)
+	if eval (GetPerkFlag rLost 0) || (GetPerkFlag rLost 2)
+		return
+	endif
+
+	; Skip perks the rest of the mod looks after
+	; Never use return inside a loop: xNVSE shares one loop stack, so it would break the caller's loop
+	iSkip = 0
+	iRow = player.AuxVarSize "*CPS_KN"
+	while iRow > 0
+		iRow -= 1
+		rComp = player.AuxVarGetRef "*CPS_KN" iRow
+		if eval rComp == rLost
+			iSkip = 1
+		endif
+	loop
+	if eval iSkip
+		return
+	endif
+
+	if eval GetINIFloat ("Exclude:" + $rLost) "CompanionPerksStay.ini"
+		return
+	endif
+
+	; Already listed and its companion is not here: CheckMods handles it
+	iRow = Call (CompileScript "CompanionPerksStay\FindSlot.gek") rLost
+	if eval (player.AuxVarGetFlt "CPS_MS" iRow) == 1
+		rComp = player.AuxVarGetRef "CPS_MC" iRow
+		if eval rComp == 0
+			return
+		endif
+		if eval (rComp.GetPlayerTeammate == 0) || rComp.GetDead
+			return
+		endif
+	endif
+
+	player.AuxVarSetRef "*CPS_Q" rLost -1
+	player.AuxVarSetFlt "*CPS_QW" 5
+End

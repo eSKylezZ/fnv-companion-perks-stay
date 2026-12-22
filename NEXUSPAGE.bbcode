@@ -16,6 +16,9 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 [*][b]Full DLC Support[/b] — Dead Money, Honest Hearts, Lonesome Road companions included.[/*]
 [*][b]Full TTW Support[/b] — All 8 Fallout 3 companions (Dogmeat, Jericho, Charon, Fawkes, Clover, Cross, RL-3, Butch) supported.[/*]
 [*][b]Branching Quest Perks[/b] — Tracks story-completion perks for Cass, Veronica, Raul, and both ED-E forms.[/*]
+[*][b]Mod Companion Support[/b] — Perks from mod companions are kept automatically, with no patches. Exceptions can be listed in the INI.[/*]
+[*][b]Choose Your Perks[/b] — An on/off switch for every companion in the MCM, all on by default. Mod companion perks are added to the menu when you recruit them.[/*]
+[*][b]Optional Cheat[/b] — Unlock both quest path perks for Raul, Cass and Veronica. Off by default.[/*]
 [*][b]Smart Notifications[/b] — Shows a corner message when a perk is retained. B42 Notify restyles it if installed. Can be turned off.[/*]
 [*][b]Configurable[/b] — Toggle notifications and adjust the check interval, in game with MCM Extender or by editing the INI.[/*]
 [*][b]Built-in Test Mode[/b] — Arms all retention flags, strips companion perks, then waits for CPS to restore them and writes PASS/FAIL results to the console and a file. Enable via the INI. Do not save afterwards.[/*]
@@ -62,9 +65,46 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 
 [line]
 
+[size=4][b]Tested Mod Companions[/b][/size]
+
+Mod companions are detected as you play, so there is no fixed list. These 62 perks from 26 mods were checked in game by simulating each companion being hired and dismissed, using the real companion and perk from each mod. Their own dialogue was not played through.
+
+[list]
+[*][b]A World of Pain (Fallout 3)[/b] — The Warden, Vonda[/*]
+[*][b]Antagonizer Companion[/b] — Tanya Christoff[/*]
+[*][b]Bad Mothafucka[/b] — Bad Mothafucka[/*]
+[*][b]Coral Fang - RAIDER Companion Mod[/b] — Harli[/*]
+[*][b]Cure For The Twitch - FIEND Companion Mod[/b] — Twitch[/*]
+[*][b]Delilah - Mojave MD[/b] — Delilah[/*]
+[*][b]Dome City (domecity.esm)[/b] — Deadpan, Emaciated Cat[/*]
+[*][b]Eliza[/b] — Eliza[/*]
+[*][b]Fallout: New California[/b] — ALPHA, B-6-RK[/*]
+[*][b]Into The Deep[/b] — Coco[/*]
+[*][b]Moira Companion[/b] — Moira Brown[/*]
+[*][b]New Vegas Bounties III[/b] — Cooper, Ford[/*]
+[*][b]New Vegas Uncut 6 - If It Wasn't For Betsy[/b] — Betsy[/*]
+[*][b]Russell[/b] — Russell[/*]
+[*][b]Sev's Booze & Whores - RAIDER Quest Mod[/b] — Roxy[/*]
+[*][b]Sunny Smiles Companion[/b] — Cheyenne, Sunny Smiles[/*]
+[*][b]Tales of New Reno - Episode One[/b] — Emma, Vincenzo[/*]
+[*][b]Tales of New Reno - Episode Two[/b] — Buddy, Declan, Luke, Olivia, Paladin Lucifer[/*]
+[*][b]Tales of New Reno - Episode Zero[/b] — Andrea Brunton, Anne Potts, Ava Johnson, Brianna Potts, Darry Potts, Doug, Silas[/*]
+[*][b]The Depths of Depravity[/b] — Charlie[/*]
+[*][b]The Frontier[/b] — America, Donovan, Injured Woman, Lot, Scrapz, Skitters, The Hanged Man, Wrench[/*]
+[*][b]The North Road Remastered[/b] — Todd[/*]
+[*][b]Three Men - Three Quests[/b] — Mike's Outcast[/*]
+[*][b]Vulpes Inculta Companion[/b] — Vulpes Inculta[/*]
+[*][b]We Want More (WWM)[/b] — Andrew, Doctor Schweitzer, Douglas, Gary Le, Lee, Mister Handy, Phil, Rizzo, Ryder, Stephen, T.I.M.[/*]
+[*][b]Willow[/b] — Willow[/*]
+[/list]
+
+A companion mod that is not listed should still work if it uses the game's normal teammate system. If one does not, please report it.
+
+[line]
+
 [size=4][b]Requirements[/b][/size]
 [list]
-[*][url=https://github.com/xNVSE/xNVSE]xNVSE[/url] v6.1.0+[/*]
+[*][url=https://github.com/xNVSE/xNVSE]xNVSE[/url] v6.3.0+[/*]
 [*][url=https://www.nexusmods.com/newvegas/mods/58277]JIP LN NVSE Plugin[/url] v56.00+[/*]
 [*][url=https://www.nexusmods.com/newvegas/mods/66927]JohnnyGuitar NVSE[/url] v4.00+[/*]
 [/list]
@@ -105,6 +145,18 @@ bShowNotifications = 1
 ; Frames between perk checks (60 = ~1 second at 60 FPS). Applied when a save is loaded.
 iCheckInterval = 60
 
+; Also keep perks from mod companions (1 = on, 0 = off)
+bModCompanions = 1
+
+[Retain]
+; Which companions' perks to keep (1 = keep, 0 = normal game behaviour). One line per companion.
+Boone = 1
+; ...
+
+[Cheats]
+; Once you earn one of a companion's quest perks, also unlock the one from the other path
+bUnlockBothPaths = 0
+
 [Testing]
 ; Run the built-in perk retention test (set to 1, load save, check console with ~)
 ; Marks every perk as earned, strips them, waits for CPS to restore them, then prints PASS/FAIL.
@@ -116,7 +168,7 @@ bTestMode = 0[/code]
 
 [size=4][b]Compatibility[/b][/size]
 [list]
-[*]Compatible with [b]all[/b] companion mods (including JIP Companions Command & Control).[/*]
+[*]Compatible with companion mods that use the game's normal teammate system, and with JIP Companions Command & Control.[/*]
 [*]Compatible with all perk overhauls and gameplay mods.[/*]
 [*]Fully compatible with Tale of Two Wastelands and all official DLCs.[/*]
 [*]No ESP means no plugin conflicts and no load order concerns.[/*]

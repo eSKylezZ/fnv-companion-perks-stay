@@ -1,559 +1,175 @@
 ; ln_CompanionPerksStay.txt
 ; Companion Perks Stay - ESPless
-; The ln_ prefix runs this on both new game and game load.
-; Each companion gets its own small callback. Mode flag 9 = GameMode only, auto-removed on load.
+; The ln_ prefix runs this on both new game and game load. It loads the settings, builds the table of
+; known companions and starts the checks, which live in NVSE/user_defined_functions/CompanionPerksStay.
+; Mode flag 9 = GameMode only, auto-removed on load.
 
 int iInt
+float fSet
+ref rNpc
+ref rGive
 
 print "Companion Perks Stay: Initializing..."
 
 ; Settings (also editable in game through MCM Extender, see MCM/CompanionPerksStay.json)
-set iInt to GetINIFloat "Settings:iCheckInterval" "CompanionPerksStay.ini"
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Settings:iCheckInterval" 60
+set iInt to fSet
 if eval iInt < 1
 set iInt to 60
 endif
 player.AuxVarSetFlt "*_CPSInt" iInt 0
-player.AuxVarSetFlt "*_CPSMsg" (GetINIFloat "Settings:bShowNotifications" "CompanionPerksStay.ini") 0
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Settings:bShowNotifications" 1
+player.AuxVarSetFlt "*_CPSMsg" fSet 0
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Settings:bModCompanions" 1
+player.AuxVarSetFlt "*_CPSDyn" fSet 0
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Cheats:bUnlockBothPaths" 0
+player.AuxVarSetFlt "*_CPSCht" fSet 0
 
-; === FNV BASE COMPANIONS ===
+; Start with empty lists
+player.AuxVarErase "*CPS_KC"
+player.AuxVarErase "*CPS_KP"
+player.AuxVarErase "*CPS_KI"
+player.AuxVarErase "*CPS_KF"
+player.AuxVarErase "*CPS_KL"
+player.AuxVarErase "*CPS_KN"
+player.AuxVarErase "*CPS_ED"
+player.AuxVarErase "*CPS_Q"
+player.AuxVarErase "*CPS_TM"
+player.AuxVarErase "*CPS_G"
+player.AuxVarErase "*CPS_JC"
+player.AuxVarErase "*CPS_DC"
+player.AuxVarErase "*_CPSKeep"
+player.AuxVarErase "*_CPSModNm"
+player.AuxVarErase "*_CPSModSt"
+player.AuxVarErase "*_CPSModPg"
+player.AuxVarSetFlt "*CPS_QW" 0
+player.AuxVarSetFlt "*CPS_DP" 0
+player.AuxVarSetFlt "*CPS_GW" 0
+player.AuxVarSetFlt "*CPS_JN" 0
+player.AuxVarSetFlt "*CPS_TI" 0
 
-; Boone
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "96BCE"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk Spotting
-player.AuxVarSetFlt "CPS_Bo" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Bo" && player.HasPerk Spotting == 0
-player.AddPerk Spotting
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Boone - Spotter"
-endif
-endif
-endif
-end) 1 iInt 9
+; === KNOWN COMPANIONS ===
+; companion, perk, toggle number, INI key, saved flag, name shown
 
-; Cass
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "135F19"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk WhiskeyRose
-player.AuxVarSetFlt "CPS_Ca" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ca" && player.HasPerk WhiskeyRose == 0
-player.AddPerk WhiskeyRose
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Cass - Whiskey Rose"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "96BCE"
+set rGive to Spotting
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 0 "Boone" "CPS_Bo" "Boone - Spotter"
 
-; Cass - Calm Heart
-; Hand of Vengeance replaces this perk. Never hold both.
-SetGameMainLoopCallback (begin function {}
-if eval player.HasPerk HandOfVengeance
-player.AuxVarSetFlt "CPS_CC" 0
-if eval player.HasPerk CalmHeart
-player.RemovePerk CalmHeart
-endif
-else
-if eval player.HasPerk CalmHeart
-player.AuxVarSetFlt "CPS_CC" 1
-elseif eval player.AuxVarGetFlt "CPS_CC"
-player.AddPerk CalmHeart
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Cass - Calm Heart"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "135F19"
+set rGive to WhiskeyRose
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 1 "Cass" "CPS_Ca" "Cass - Whiskey Rose"
 
-; Cass - Hand of Vengeance
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "135F19"
-if eval c
-if eval c.GetPlayerTeammate && player.HasPerk HandOfVengeance
-player.AuxVarSetFlt "CPS_CV" 1
-endif
-if eval player.AuxVarGetFlt "CPS_CV" && player.HasPerk HandOfVengeance == 0
-player.AddPerk HandOfVengeance
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Cass - Hand of Vengeance"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "10D8EB"
+set rGive to BetterHealing
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 2 "Arcade" "CPS_Ar" "Arcade - Better Healing"
 
-; Arcade
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "10D8EB"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk BetterHealing
-player.AuxVarSetFlt "CPS_Ar" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ar" && player.HasPerk BetterHealing == 0
-player.AddPerk BetterHealing
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Arcade - Better Healing"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "E32A9"
+set rGive to ScribeAssistant
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 3 "Veronica" "CPS_Ve" "Veronica - Scribe Assistant"
 
-; Veronica
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "E32A9"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk ScribeAssistant
-player.AuxVarSetFlt "CPS_Ve" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ve" && player.HasPerk ScribeAssistant == 0
-player.AddPerk ScribeAssistant
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Veronica - Scribe Assistant"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "10D8DF"
+set rGive to SearchAndMark
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 4 "Rex" "CPS_Rx" "Rex - Search and Mark"
 
-; Veronica - Bonds of Steel
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "E32A9"
-if eval c
-if eval c.GetPlayerTeammate && player.HasPerk BondsOfSteel
-player.AuxVarSetFlt "CPS_VB" 1
-endif
-if eval player.AuxVarGetFlt "CPS_VB" && player.HasPerk BondsOfSteel == 0
-player.AddPerk BondsOfSteel
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Veronica - Bonds of Steel"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "1732D1"
+set rGive to EnhancedSensors
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 5 "EDE" "CPS_Ed" "ED-E - Enhanced Sensors"
 
-; Veronica - Causeless Rebel
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "E32A9"
-if eval c
-if eval c.GetPlayerTeammate && player.HasPerk CauselessRebel
-player.AuxVarSetFlt "CPS_VC" 1
-endif
-if eval player.AuxVarGetFlt "CPS_VC" && player.HasPerk CauselessRebel == 0
-player.AddPerk CauselessRebel
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Veronica - Causeless Rebel"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "FalloutNV.esm" "13D830"
+set rGive to StealthGirl
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 6 "Lily" "CPS_Li" "Lily - Stealth Girl"
 
-; Rex
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "10D8DF"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk SearchAndMark
-player.AuxVarSetFlt "CPS_Rx" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Rx" && player.HasPerk SearchAndMark == 0
-player.AddPerk SearchAndMark
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Rex - Search and Mark"
-endif
-endif
-endif
-end) 1 iInt 9
+; Raul (both perks are handled by CheckRaul.gek, this only loads the toggle)
+set rNpc to 0
+set rGive to 0
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 7 "Raul" "CPS_RR" "Raul - Regular/Full Maintenance"
 
-; ED-E (Base - EDE1Ref)
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "1732D1"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk EnhancedSensors
-player.AuxVarSetFlt "CPS_Ed" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ed" && player.HasPerk EnhancedSensors == 0
-player.AddPerk EnhancedSensors
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: ED-E - Enhanced Sensors"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "DeadMoney.esm" "1309"
+set rGive to GetFormFromMod "DeadMoney.esm" "8A2F"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 8 "Dean" "CPS_De" "Dean - Unclean Living"
 
-; ED-E (Upgraded Armor - EDE2Ref)
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "1732D0"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk EnhancedSensors
-player.AuxVarSetFlt "CPS_Ed" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ed" && player.HasPerk EnhancedSensors == 0
-player.AddPerk EnhancedSensors
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "DeadMoney.esm" "1306"
+set rGive to GetFormFromMod "DeadMoney.esm" "13B26"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 9 "DogGod" "CPS_Dg" "Dog/God - In My Footsteps"
 
-; ED-E (Upgraded Weapons - EDE3Ref)
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "1732CF"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk EnhancedSensors
-player.AuxVarSetFlt "CPS_Ed" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ed" && player.HasPerk EnhancedSensors == 0
-player.AddPerk EnhancedSensors
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "DeadMoney.esm" "1307"
+set rGive to GetFormFromMod "DeadMoney.esm" "8A2E"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 10 "Christine" "CPS_Ch" "Christine - Signal Interference"
 
-; Lily
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "13D830"
-if eval c
-if eval c.GetPlayerTeammate || player.HasPerk StealthGirl
-player.AuxVarSetFlt "CPS_Li" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Li" && player.HasPerk StealthGirl == 0
-player.AddPerk StealthGirl
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Lily - Stealth Girl"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "HonestHearts.esm" "93BE"
+set rGive to GetFormFromMod "HonestHearts.esm" "B2F5"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 11 "Joshua" "CPS_JG" "Joshua Graham"
 
-; Raul - Regular Maintenance
-; Full Maintenance replaces this perk. Never hold both, or their effects stack.
-SetGameMainLoopCallback (begin function {}
-if eval player.HasPerk FullMaintenance
-player.AuxVarSetFlt "CPS_RR" 0
-if eval player.HasPerk RegularMaintenance
-player.RemovePerk RegularMaintenance
-endif
-else
-if eval player.HasPerk RegularMaintenance
-player.AuxVarSetFlt "CPS_RR" 1
-elseif eval player.AuxVarGetFlt "CPS_RR"
-player.AddPerk RegularMaintenance
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Raul - Regular Maintenance"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "HonestHearts.esm" "9666"
+set rGive to GetFormFromMod "HonestHearts.esm" "B2F7"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 12 "WakingCloud" "CPS_WC" "Waking Cloud"
 
-; Raul - Full Maintenance
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "E6105"
-if eval c
-if eval c.GetPlayerTeammate && player.HasPerk FullMaintenance
-player.AuxVarSetFlt "CPS_RF" 1
-endif
-if eval player.AuxVarGetFlt "CPS_RF" && player.HasPerk FullMaintenance == 0
-player.AddPerk FullMaintenance
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Raul - Full Maintenance"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "HonestHearts.esm" "94D1"
+set rGive to GetFormFromMod "HonestHearts.esm" "B2F6"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 13 "FollowsChalk" "CPS_FC" "Follows-Chalk"
 
-; Raul - Old Vaquero
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "FalloutNV.esm" "E6105"
-if eval c
-if eval c.GetPlayerTeammate && player.HasPerk OldVaquero
-player.AuxVarSetFlt "CPS_RO" 1
-endif
-if eval player.AuxVarGetFlt "CPS_RO" && player.HasPerk OldVaquero == 0
-player.AddPerk OldVaquero
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Raul - Old Vaquero"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "LonesomeRoad.esm" "4D16"
+set rGive to GetFormFromMod "LonesomeRoad.esm" "DF65"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 14 "EDELonesome" "CPS_EE" "ED-E (LR) - Enhanced Sensors"
 
-; === DEAD MONEY DLC ===
+set rNpc to GetFormFromMod "Fallout3.esm" "6A775"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E99"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 15 "Dogmeat" "CPS_Dm" "Dogmeat"
 
-; Dean Domino
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "DeadMoney.esm" "1309"
-ref p = GetFormFromMod "DeadMoney.esm" "8A2F"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_De" 1
-endif
-if eval player.AuxVarGetFlt "CPS_De" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Dean - Unclean Living"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "Fallout3.esm" "2B8E1"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7EA0"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 16 "Charon" "CPS_Cn" "Charon"
 
-; Dog/God
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "DeadMoney.esm" "1306"
-ref p = GetFormFromMod "DeadMoney.esm" "13B26"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Dg" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Dg" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Dog/God - In My Footsteps"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "Fallout3.esm" "2D9CF"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9B"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 17 "Fawkes" "CPS_Fw" "Fawkes"
 
-; Christine
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "DeadMoney.esm" "1307"
-ref p = GetFormFromMod "DeadMoney.esm" "8A2E"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Ch" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Ch" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Christine - Signal Interference"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "Fallout3.esm" "3B5D"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9F"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 18 "Jericho" "CPS_Je" "Jericho"
 
-; === HONEST HEARTS DLC ===
+set rNpc to GetFormFromMod "Fallout3.esm" "384D8"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9E"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 19 "Clover" "CPS_Cl" "Clover"
 
-; Joshua Graham
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "HonestHearts.esm" "93BE"
-ref p = GetFormFromMod "HonestHearts.esm" "B2F5"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_JG" 1
-endif
-if eval player.AuxVarGetFlt "CPS_JG" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Joshua Graham"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "Fallout3.esm" "62735"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9C"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 20 "Cross" "CPS_Cr" "Star Paladin Cross"
 
-; Waking Cloud
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "HonestHearts.esm" "9666"
-ref p = GetFormFromMod "HonestHearts.esm" "B2F7"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_WC" 1
-endif
-if eval player.AuxVarGetFlt "CPS_WC" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Waking Cloud"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "Fallout3.esm" "94285"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9A"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 21 "RL3" "CPS_RL" "Sergeant RL-3"
 
-; Follows-Chalk
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "HonestHearts.esm" "94D1"
-ref p = GetFormFromMod "HonestHearts.esm" "B2F6"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_FC" 1
-endif
-if eval player.AuxVarGetFlt "CPS_FC" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Follows-Chalk"
-endif
-endif
-endif
-end) 1 iInt 9
+set rNpc to GetFormFromMod "Fallout3.esm" "2A4E8"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "9089"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 22 "Butch" "CPS_Bu" "Butch - Tunnel Snakes Rule"
 
-; === LONESOME ROAD DLC ===
+; ED-E's other two references (upgraded armor, upgraded weapons)
+set rNpc to GetFormFromMod "FalloutNV.esm" "1732D0"
+player.AuxVarSetRef "*CPS_ED" rNpc 0
+set rNpc to GetFormFromMod "FalloutNV.esm" "1732CF"
+player.AuxVarSetRef "*CPS_ED" rNpc 1
 
-; ED-E (Lonesome Road - Camarader-E)
-; Earned from ED-E upgrades, so only track it once the player has it.
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "LonesomeRoad.esm" "4D16"
-ref p = GetFormFromMod "LonesomeRoad.esm" "C61F"
-if eval c && p
-if eval player.HasPerk p
-player.AuxVarSetFlt "CPS_EL" 1
+; Perks with their own rules. Listed so the mod companion check leaves them alone.
+player.AuxVarSetRef "*CPS_KN" RegularMaintenance -1
+player.AuxVarSetRef "*CPS_KN" FullMaintenance -1
+player.AuxVarSetRef "*CPS_KN" OldVaquero -1
+player.AuxVarSetRef "*CPS_KN" CalmHeart -1
+player.AuxVarSetRef "*CPS_KN" HandOfVengeance -1
+player.AuxVarSetRef "*CPS_KN" BondsOfSteel -1
+player.AuxVarSetRef "*CPS_KN" CauselessRebel -1
+set rGive to GetFormFromMod "LonesomeRoad.esm" "C61F"
+if eval rGive
+player.AuxVarSetRef "*CPS_KN" rGive -1
 endif
-if eval player.AuxVarGetFlt "CPS_EL" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: ED-E (LR) - Camarader-E"
-endif
-endif
-endif
-end) 1 iInt 9
 
-; ED-E (Lonesome Road - Enhanced Sensors)
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "LonesomeRoad.esm" "4D16"
-ref p = GetFormFromMod "LonesomeRoad.esm" "DF65"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_EE" 1
-endif
-if eval player.AuxVarGetFlt "CPS_EE" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: ED-E (LR) - Enhanced Sensors"
-endif
-endif
-endif
-end) 1 iInt 9
+; === CHECKS ===
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckKnown.gek") 1 iInt 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckRaul.gek") 1 iInt 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckQuest.gek") 1 iInt 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckPaths.gek") 1 60 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckMods.gek") 1 60 9
+SetOnAddPerkEventHandler 1 (CompileScript "CompanionPerksStay\OnPerkGained.gek") 0
+SetOnRemovePerkEventHandler 1 (CompileScript "CompanionPerksStay\OnPerkLost.gek") 0
 
-; === TTW / FALLOUT 3 COMPANIONS ===
-
-; Dogmeat
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "6A775"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7E99"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Dm" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Dm" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Dogmeat"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Charon
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "2B8E1"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7EA0"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Cn" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Cn" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Charon"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Fawkes
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "2D9CF"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7E9B"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Fw" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Fw" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Fawkes"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Jericho
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "3B5D"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7E9F"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Je" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Je" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Jericho"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Clover
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "384D8"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7E9E"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Cl" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Cl" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Clover"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Star Paladin Cross
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "62735"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7E9C"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Cr" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Cr" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Star Paladin Cross"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Sergeant RL-3
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "94285"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "7E9A"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_RL" 1
-endif
-if eval player.AuxVarGetFlt "CPS_RL" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Sergeant RL-3"
-endif
-endif
-endif
-end) 1 iInt 9
-
-; Butch
-SetGameMainLoopCallback (begin function {}
-ref c = GetFormFromMod "Fallout3.esm" "2A4E8"
-ref p = GetFormFromMod "TaleOfTwoWastelands.esm" "9089"
-if eval c && p
-if eval c.GetPlayerTeammate || player.HasPerk p
-player.AuxVarSetFlt "CPS_Bu" 1
-endif
-if eval player.AuxVarGetFlt "CPS_Bu" && player.HasPerk p == 0
-player.AddPerk p
-if eval player.AuxVarGetFlt "*_CPSMsg"
-MessageEx "Perk retained: Butch - Tunnel Snakes Rule"
-endif
-endif
-endif
-end) 1 iInt 9
-
-print "Companion Perks Stay: Loaded. 32 callbacks active."
+print "Companion Perks Stay: Loaded."

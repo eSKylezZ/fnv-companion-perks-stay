@@ -1,0 +1,37 @@
+; Runs when any actor gains a perk. Queues the player's unknown perks for CheckMods,
+; which lists them in the MCM if a companion joined at the same time.
+ref rGot
+int iOldRank
+int iNewRank
+ref rWho
+ref rKnown
+int iRow
+int iSkip
+
+Begin Function {rGot, iOldRank, iNewRank}
+	rWho = GetSelf
+	if eval (rWho != PlayerRef) || (player.AuxVarGetFlt "*_CPSDyn" == 0)
+		return
+	endif
+	if eval (GetPerkFlag rGot 0) || (GetPerkFlag rGot 2)
+		return
+	endif
+	; Never use return inside a loop: xNVSE shares one loop stack, so it would break the caller's loop
+	iSkip = 0
+	iRow = player.AuxVarSize "*CPS_KN"
+	while iRow > 0
+		iRow -= 1
+		rKnown = player.AuxVarGetRef "*CPS_KN" iRow
+		if eval rKnown == rGot
+			iSkip = 1
+		endif
+	loop
+	if eval iSkip
+		return
+	endif
+	if eval GetINIFloat ("Exclude:" + $rGot) "CompanionPerksStay.ini"
+		return
+	endif
+	player.AuxVarSetRef "*CPS_G" rGot -1
+	player.AuxVarSetFlt "*CPS_GW" 3
+End
