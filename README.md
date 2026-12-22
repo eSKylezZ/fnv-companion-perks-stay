@@ -125,7 +125,7 @@ Each mod companion perk is added to the **Perks: Mods** page in the MCM when you
 
 ### Tested mod companions
 
-Mod companions are detected as you play, so there is no fixed list. These 62 perks from 26 mods were checked in game by simulating each companion being hired and dismissed, using the real companion and perk from each mod. Their own dialogue was not played through.
+Mod companions are detected as you play, so there is no fixed list. These 60 perks from 24 mods were checked in game by simulating each companion being hired and dismissed, using the real companion and perk from each mod. Their own dialogue was not played through.
 
 * **A World of Pain (Fallout 3)**: The Warden, Vonda
 * **Antagonizer Companion**: Tanya Christoff
@@ -141,12 +141,10 @@ Mod companions are detected as you play, so there is no fixed list. These 62 per
 * **New Vegas Bounties III**: Cooper, Ford
 * **New Vegas Uncut 6 - If It Wasn't For Betsy**: Betsy
 * **Russell**: Russell
-* **Sev's Booze & Whores - RAIDER Quest Mod**: Roxy
 * **Sunny Smiles Companion**: Cheyenne, Sunny Smiles
 * **Tales of New Reno - Episode One**: Emma, Vincenzo
 * **Tales of New Reno - Episode Two**: Buddy, Declan, Luke, Olivia, Paladin Lucifer
 * **Tales of New Reno - Episode Zero**: Andrea Brunton, Anne Potts, Ava Johnson, Brianna Potts, Darry Potts, Doug, Silas
-* **The Depths of Depravity**: Charlie
 * **The Frontier**: America, Donovan, Injured Woman, Lot, Scrapz, Skitters, The Hanged Man, Wrench
 * **The North Road Remastered**: Todd
 * **Three Men - Three Quests**: Mike's Outcast
