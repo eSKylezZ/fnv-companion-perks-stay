@@ -1,0 +1,13 @@
+; Reads a number from the INI, or gives the default when the key is missing.
+string_var sKey
+float fUse
+string_var sRaw
+
+Begin Function {sKey, fUse}
+	sRaw = GetINIString (sKey) "CompanionPerksStay.ini"
+	if eval sRaw != ""
+		fUse = GetINIFloat (sKey) "CompanionPerksStay.ini"
+	endif
+	SetFunctionValue fUse
+	sv_Destruct sKey sRaw
+End

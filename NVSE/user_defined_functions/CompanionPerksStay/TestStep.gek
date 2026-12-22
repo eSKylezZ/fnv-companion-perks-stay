@@ -1,0 +1,120 @@
+; One step of the 2.0 test, called on a timer by ln_CompanionPerksStay_Test2.txt. 1 = pass, 0 = fail.
+int iStep
+int iPass
+int iSlot
+ref rNew
+
+Begin Function {iStep}
+	; Show progress, as the timer stops in menus
+	MessageEx "CPS test: step %.0f of 12" iStep
+	SetINIFloat "Extra:LastStep" iStep "CompanionPerksStay_TestResults.ini"
+	if eval iStep == 1
+		; One path earned each, then turn the cheat on
+		player.AuxVarSetFlt "CPS_RR" 0
+		player.AuxVarSetFlt "CPS_RF" 0
+		player.AuxVarSetFlt "CPS_CC" 0
+		player.AuxVarSetFlt "CPS_CV" 0
+		player.AuxVarSetFlt "CPS_VC" 0
+		player.AuxVarSetFlt "CPS_XR" 0
+		player.AuxVarSetFlt "CPS_XC" 0
+		player.AuxVarSetFlt "CPS_XV" 0
+		player.RemovePerk FullMaintenance
+		player.RemovePerk HandOfVengeance
+		player.RemovePerk CauselessRebel
+		player.AddPerk RegularMaintenance
+		player.AddPerk CalmHeart
+		player.AuxVarSetFlt "*_CPSCht" 1
+	elseif eval iStep == 2
+		iPass = ((player.HasPerk FullMaintenance) && (player.HasPerk OldVaquero) && (player.HasPerk RegularMaintenance == 0))
+		SetINIFloat "CheatOn:Raul" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = ((player.HasPerk CalmHeart) && (player.HasPerk HandOfVengeance))
+		SetINIFloat "CheatOn:Cass" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = ((player.HasPerk BondsOfSteel) && (player.HasPerk CauselessRebel))
+		SetINIFloat "CheatOn:Veronica" iPass "CompanionPerksStay_TestResults.ini"
+		player.AuxVarSetFlt "*_CPSCht" 0
+	elseif eval iStep == 3
+		iPass = ((player.HasPerk RegularMaintenance) && (player.HasPerk OldVaquero) && (player.HasPerk FullMaintenance == 0))
+		SetINIFloat "CheatOff:Raul" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = ((player.HasPerk CalmHeart) && (player.HasPerk HandOfVengeance == 0))
+		SetINIFloat "CheatOff:Cass" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = ((player.HasPerk BondsOfSteel) && (player.HasPerk CauselessRebel == 0))
+		SetINIFloat "CheatOff:Veronica" iPass "CompanionPerksStay_TestResults.ini"
+		; Switch Boone's and Raul's perks off (neither is hired in the test)
+		player.AuxVarSetFlt "*_CPSKeep" 0 0
+		player.AuxVarSetFlt "*_CPSKeep" 0 7
+	elseif eval iStep == 4
+		; Passes if the companion is hired in this save, as the perk then rightly stays
+		rNew = GetFormFromMod "FalloutNV.esm" "96BCE"
+		iPass = ((player.HasPerk Spotting == 0) || (rNew.GetPlayerTeammate))
+		SetINIFloat "Toggles:BooneOff" iPass "CompanionPerksStay_TestResults.ini"
+		rNew = GetFormFromMod "FalloutNV.esm" "E6105"
+		iPass = (((player.HasPerk RegularMaintenance == 0) && (player.HasPerk FullMaintenance == 0)) || (rNew.GetPlayerTeammate))
+		SetINIFloat "Toggles:RaulOff" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = (player.HasPerk WhiskeyRose)
+		SetINIFloat "Toggles:OthersUntouched" iPass "CompanionPerksStay_TestResults.ini"
+		player.AuxVarSetFlt "*_CPSKeep" 1 0
+		player.AuxVarSetFlt "*_CPSKeep" 1 7
+	elseif eval iStep == 5
+		iPass = (player.HasPerk Spotting)
+		SetINIFloat "Toggles:BooneOn" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = (player.HasPerk RegularMaintenance)
+		SetINIFloat "Toggles:RaulOn" iPass "CompanionPerksStay_TestResults.ini"
+		; Pretend mod companion: a settler with perks the mod does not know
+		player.AuxVarSetFlt "*_CPSDyn" 1
+		player.AddPerk KhanTrick
+		player.AddPerk LegionAssault
+		rNew = player.PlaceAtMe GSSettlerAM 1
+		rNew.SetPlayerTeammate 1
+		player.AuxVarSetRef "*CPS_NPC" rNew
+	elseif eval iStep == 6
+		iSlot = (player.AuxVarSize "CPS_MP") - 1
+		iPass = player.AuxVarGetFlt "*_CPSModSt" iSlot
+		SetINIFloat "ModCompanion:ListedOnHire" iPass "CompanionPerksStay_TestResults.ini"
+		SetINIString "Extra:MenuNameOnHire" (player.AuxVarGetStr "*_CPSModNm" iSlot) "CompanionPerksStay_TestResults.ini"
+		; Lost while the companion stays: must not come back
+		player.RemovePerk LegionAssault
+	elseif eval iStep == 7
+		iPass = (player.HasPerk LegionAssault == 0)
+		SetINIFloat "ModCompanion:UpgradeNotRestored" iPass "CompanionPerksStay_TestResults.ini"
+		; Lost as the companion leaves: must come back
+		rNew = player.AuxVarGetRef "*CPS_NPC"
+		rNew.SetPlayerTeammate 0
+		player.RemovePerk KhanTrick
+	elseif eval iStep == 8
+		iPass = (player.HasPerk KhanTrick)
+		SetINIFloat "ModCompanion:DismissedRestored" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = (player.AuxVarGetFlt "*_CPSModSt" ((player.AuxVarSize "CPS_MP") - 1))
+		SetINIFloat "ModCompanion:AddedToMenu" iPass "CompanionPerksStay_TestResults.ini"
+		; Switch the new list entry off. It is the last one added.
+		iSlot = (player.AuxVarSize "CPS_MP") - 1
+		SetINIString "Extra:MenuName" (player.AuxVarGetStr "*_CPSModNm" iSlot) "CompanionPerksStay_TestResults.ini"
+		player.AuxVarSetFlt "_CPSModOn" 0 iSlot
+	elseif eval iStep == 9
+		iPass = (player.HasPerk KhanTrick == 0)
+		SetINIFloat "ModCompanion:SwitchedOff" iPass "CompanionPerksStay_TestResults.ini"
+		iSlot = (player.AuxVarSize "CPS_MP") - 1
+		player.AuxVarSetFlt "_CPSModOn" 1 iSlot
+	elseif eval iStep == 10
+		iPass = (player.HasPerk KhanTrick)
+		SetINIFloat "ModCompanion:SwitchedOn" iPass "CompanionPerksStay_TestResults.ini"
+		; Hire again
+		rNew = player.AuxVarGetRef "*CPS_NPC"
+		rNew.SetPlayerTeammate 1
+	elseif eval iStep == 11
+		; Lost as the companion dies: must come back
+		rNew = player.AuxVarGetRef "*CPS_NPC"
+		rNew.Kill
+		player.RemovePerk KhanTrick
+	elseif eval iStep == 12
+		; If the settler did not die (Died = 0), DeathRestored should be 0: nobody left
+		rNew = player.AuxVarGetRef "*CPS_NPC"
+		iPass = (rNew.GetDead)
+		SetINIFloat "ModCompanion:Died" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = (rNew.GetPlayerTeammate)
+		SetINIFloat "Extra:StillTeammate" iPass "CompanionPerksStay_TestResults.ini"
+		iPass = (player.HasPerk KhanTrick)
+		SetINIFloat "ModCompanion:DeathRestored" iPass "CompanionPerksStay_TestResults.ini"
+		SetINIString "Extra:Status" "Complete" "CompanionPerksStay_TestResults.ini"
+		print "=== CPS TEST: 2.0 checks complete. DO NOT SAVE. ==="
+	endif
+End

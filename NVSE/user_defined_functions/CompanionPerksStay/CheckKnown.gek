@@ -1,0 +1,54 @@
+; Keeps the perks in the known companions table.
+; Turned off = normal game behaviour: the perk goes when the companion does.
+int iRow
+int iHas
+int iHired
+int iWant
+ref rComp
+ref rPerk
+string_var sFlag
+string_var sLabel
+
+Begin Function {}
+	iRow = player.AuxVarSize "*CPS_KP"
+	while iRow > 0
+		iRow -= 1
+		rPerk = player.AuxVarGetRef "*CPS_KP" iRow
+		rComp = player.AuxVarGetRef "*CPS_KC" iRow
+		sFlag = player.AuxVarGetStr "*CPS_KF" iRow
+		iWant = player.AuxVarGetFlt "*_CPSKeep" (player.AuxVarGetFlt "*CPS_KI" iRow)
+		iHas = player.HasPerk rPerk
+		iHired = rComp.GetPlayerTeammate
+
+		; ED-E has three references, one per upgrade
+		if eval rPerk == EnhancedSensors
+			rComp = player.AuxVarGetRef "*CPS_ED" 0
+			if eval rComp
+				iHired += rComp.GetPlayerTeammate
+			endif
+			rComp = player.AuxVarGetRef "*CPS_ED" 1
+			if eval rComp
+				iHired += rComp.GetPlayerTeammate
+			endif
+		endif
+
+		if eval iHas || iHired
+			if eval (player.AuxVarGetFlt (sFlag)) == 0
+				player.AuxVarSetFlt (sFlag) 1
+			endif
+		endif
+
+		if eval iHas
+			if eval (iWant == 0) && (iHired == 0)
+				player.RemovePerk rPerk
+			endif
+		elseif eval (player.AuxVarGetFlt (sFlag)) && (iWant || iHired)
+			player.AddPerk rPerk
+			if eval player.AuxVarGetFlt "*_CPSMsg"
+				sLabel = player.AuxVarGetStr "*CPS_KL" iRow
+				MessageEx "Perk retained: %z" sLabel
+			endif
+		endif
+	loop
+	sv_Destruct sFlag sLabel
+End

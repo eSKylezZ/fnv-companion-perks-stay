@@ -1,5 +1,36 @@
 # Changelog
 
+## Version 2.0
+
+**New:**
+- Mod companion support. Perks from companions the mod does not know about are kept too, by noticing a perk being removed as a companion leaves or dies. No patches or companion lists needed.
+- Perks replaced by an upgrade are left alone, because the companion is still with you when it happens.
+- `[Exclude]` and `[AlwaysKeep]` lists in the INI, for mod companions that need special handling.
+- Optional cheat, off by default: unlock both quest path perks for Raul, Cass and Veronica once you have earned one. Turning it off removes only what it gave you.
+- Choose which perks to keep. The MCM Extender menu now has an on/off switch for every companion, all on by default. Switched off, a perk goes when its companion does, as in the normal game.
+- Mod companion perks get their own menu page, which fills in by itself when you recruit them. More pages appear as the list grows, and each entry says which mod it came from. These choices are stored in your save.
+
+**Changed:**
+- The scripts were rebuilt around one table of companions. The mod now also has files in `NVSE/user_defined_functions`, so copy that folder too if you install by hand.
+- Now needs xNVSE 6.3.0 or newer.
+
+## Version 1.2
+
+**Bug fixes:**
+- Fixed Raul's Regular Maintenance and Full Maintenance stacking, which made gear wear at half the intended rate after his upgrade. Affected saves are repaired automatically on load.
+- Fixed the mod not running on a new game until a save was loaded. The scripts now use the `ln_` prefix.
+- Fixed Cass - Calm Heart tracking `CalmHeartPerk` instead of `CalmHeart`, the perk the game actually gives the player. It is not restored once Hand of Vengeance replaces it.
+- Fixed ED-E (Lonesome Road) - Camarader-E being granted as soon as ED-E joined, instead of once earned.
+- `bShowNotifications` and `iCheckInterval` now work. Previously neither was read.
+
+**New:**
+- Optional in-game settings menu through MCM Extender. No plugin needed, and the INI still works without it.
+
+**Changes:**
+- The default `iCheckInterval` is now 60 frames, matching how often the mod was already checking.
+- Rewrote the test script. It now runs in one load, checks that replaced perks do not stack, and writes the results to `config/CompanionPerksStay_TestResults.ini`.
+- The old `gl_` scripts are now empty stubs, so updating over 1.1 cannot leave the old version running.
+
 ## Version 1.1
 
 Perk ID audit pass — all form IDs verified by directly scanning the relevant ESM/ESP files.

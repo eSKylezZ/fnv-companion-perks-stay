@@ -1,0 +1,176 @@
+; ln_CompanionPerksStay.txt
+; Companion Perks Stay - ESPless
+; The ln_ prefix runs this on both new game and game load. It loads the settings, builds the table of
+; known companions and starts the checks, which live in NVSE/user_defined_functions/CompanionPerksStay.
+; Mode flag 9 = GameMode only, auto-removed on load.
+
+int iInt
+float fSet
+ref rNpc
+ref rGive
+
+print "Companion Perks Stay: Initializing..."
+
+; Settings (also editable in game through MCM Extender, see MCM/CompanionPerksStay.json)
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Settings:iCheckInterval" 60
+set iInt to fSet
+if eval iInt < 1
+set iInt to 60
+endif
+player.AuxVarSetFlt "*_CPSInt" iInt 0
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Settings:bShowNotifications" 1
+player.AuxVarSetFlt "*_CPSMsg" fSet 0
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Settings:bModCompanions" 1
+player.AuxVarSetFlt "*_CPSDyn" fSet 0
+fSet = Call (CompileScript "CompanionPerksStay\ReadSetting.gek") "Cheats:bUnlockBothPaths" 0
+player.AuxVarSetFlt "*_CPSCht" fSet 0
+
+; Start with empty lists
+player.AuxVarErase "*CPS_KC"
+player.AuxVarErase "*CPS_KP"
+player.AuxVarErase "*CPS_KI"
+player.AuxVarErase "*CPS_KF"
+player.AuxVarErase "*CPS_KL"
+player.AuxVarErase "*CPS_KN"
+player.AuxVarErase "*CPS_ED"
+player.AuxVarErase "*CPS_Q"
+player.AuxVarErase "*CPS_TM"
+player.AuxVarErase "*CPS_G"
+player.AuxVarErase "*CPS_JC"
+player.AuxVarErase "*CPS_DC"
+player.AuxVarErase "*_CPSKeep"
+player.AuxVarErase "*_CPSModNm"
+player.AuxVarErase "*_CPSModSt"
+player.AuxVarErase "*_CPSModIn"
+player.AuxVarErase "*_CPSModPg"
+player.AuxVarSetFlt "*CPS_QW" 0
+player.AuxVarSetFlt "*CPS_DP" 0
+player.AuxVarSetFlt "*CPS_GW" 0
+player.AuxVarSetFlt "*CPS_JN" 0
+player.AuxVarSetFlt "*CPS_TI" 0
+
+; === KNOWN COMPANIONS ===
+; companion, perk, toggle number, INI key, saved flag, name shown
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "96BCE"
+set rGive to Spotting
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 0 "Boone" "CPS_Bo" "Boone - Spotter"
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "135F19"
+set rGive to WhiskeyRose
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 1 "Cass" "CPS_Ca" "Cass - Whiskey Rose"
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "10D8EB"
+set rGive to BetterHealing
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 2 "Arcade" "CPS_Ar" "Arcade - Better Healing"
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "E32A9"
+set rGive to ScribeAssistant
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 3 "Veronica" "CPS_Ve" "Veronica - Scribe Assistant"
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "10D8DF"
+set rGive to SearchAndMark
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 4 "Rex" "CPS_Rx" "Rex - Search and Mark"
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "1732D1"
+set rGive to EnhancedSensors
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 5 "EDE" "CPS_Ed" "ED-E - Enhanced Sensors"
+
+set rNpc to GetFormFromMod "FalloutNV.esm" "13D830"
+set rGive to StealthGirl
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 6 "Lily" "CPS_Li" "Lily - Stealth Girl"
+
+; Raul (both perks are handled by CheckRaul.gek, this only loads the toggle)
+set rNpc to 0
+set rGive to 0
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 7 "Raul" "CPS_RR" "Raul - Regular/Full Maintenance"
+
+set rNpc to GetFormFromMod "DeadMoney.esm" "1309"
+set rGive to GetFormFromMod "DeadMoney.esm" "8A2F"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 8 "Dean" "CPS_De" "Dean - Unclean Living"
+
+set rNpc to GetFormFromMod "DeadMoney.esm" "1306"
+set rGive to GetFormFromMod "DeadMoney.esm" "13B26"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 9 "DogGod" "CPS_Dg" "Dog/God - In My Footsteps"
+
+set rNpc to GetFormFromMod "DeadMoney.esm" "1307"
+set rGive to GetFormFromMod "DeadMoney.esm" "8A2E"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 10 "Christine" "CPS_Ch" "Christine - Signal Interference"
+
+set rNpc to GetFormFromMod "HonestHearts.esm" "93BE"
+set rGive to GetFormFromMod "HonestHearts.esm" "B2F5"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 11 "Joshua" "CPS_JG" "Joshua Graham"
+
+set rNpc to GetFormFromMod "HonestHearts.esm" "9666"
+set rGive to GetFormFromMod "HonestHearts.esm" "B2F7"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 12 "WakingCloud" "CPS_WC" "Waking Cloud"
+
+set rNpc to GetFormFromMod "HonestHearts.esm" "94D1"
+set rGive to GetFormFromMod "HonestHearts.esm" "B2F6"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 13 "FollowsChalk" "CPS_FC" "Follows-Chalk"
+
+set rNpc to GetFormFromMod "LonesomeRoad.esm" "4D16"
+set rGive to GetFormFromMod "LonesomeRoad.esm" "DF65"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 14 "EDELonesome" "CPS_EE" "ED-E (LR) - Enhanced Sensors"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "6A775"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E99"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 15 "Dogmeat" "CPS_Dm" "Dogmeat"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "2B8E1"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7EA0"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 16 "Charon" "CPS_Cn" "Charon"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "2D9CF"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9B"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 17 "Fawkes" "CPS_Fw" "Fawkes"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "3B5D"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9F"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 18 "Jericho" "CPS_Je" "Jericho"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "384D8"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9E"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 19 "Clover" "CPS_Cl" "Clover"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "62735"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9C"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 20 "Cross" "CPS_Cr" "Star Paladin Cross"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "94285"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9A"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 21 "RL3" "CPS_RL" "Sergeant RL-3"
+
+set rNpc to GetFormFromMod "Fallout3.esm" "2A4E8"
+set rGive to GetFormFromMod "TaleOfTwoWastelands.esm" "9089"
+Call (CompileScript "CompanionPerksStay\AddKnown.gek") rNpc rGive 22 "Butch" "CPS_Bu" "Butch - Tunnel Snakes Rule"
+
+; ED-E's other two references (upgraded armor, upgraded weapons)
+set rNpc to GetFormFromMod "FalloutNV.esm" "1732D0"
+player.AuxVarSetRef "*CPS_ED" rNpc 0
+set rNpc to GetFormFromMod "FalloutNV.esm" "1732CF"
+player.AuxVarSetRef "*CPS_ED" rNpc 1
+
+; Perks with their own rules. Listed so the mod companion check leaves them alone.
+player.AuxVarSetRef "*CPS_KN" RegularMaintenance -1
+player.AuxVarSetRef "*CPS_KN" FullMaintenance -1
+player.AuxVarSetRef "*CPS_KN" OldVaquero -1
+player.AuxVarSetRef "*CPS_KN" CalmHeart -1
+player.AuxVarSetRef "*CPS_KN" HandOfVengeance -1
+player.AuxVarSetRef "*CPS_KN" BondsOfSteel -1
+player.AuxVarSetRef "*CPS_KN" CauselessRebel -1
+set rGive to GetFormFromMod "LonesomeRoad.esm" "C61F"
+if eval rGive
+player.AuxVarSetRef "*CPS_KN" rGive -1
+endif
+
+; === CHECKS ===
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckKnown.gek") 1 iInt 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckRaul.gek") 1 iInt 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckQuest.gek") 1 iInt 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckPaths.gek") 1 60 9
+SetGameMainLoopCallback (CompileScript "CompanionPerksStay\CheckMods.gek") 1 60 9
+SetOnAddPerkEventHandler 1 (CompileScript "CompanionPerksStay\OnPerkGained.gek") 0
+SetOnRemovePerkEventHandler 1 (CompileScript "CompanionPerksStay\OnPerkLost.gek") 0
+
+print "Companion Perks Stay: Loaded."

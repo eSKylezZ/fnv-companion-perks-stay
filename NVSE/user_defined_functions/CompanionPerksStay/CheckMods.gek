@@ -1,0 +1,231 @@
+; Keeps perks from companions the mod does not know about, such as mod companions.
+; A perk lost within a few seconds of a companion leaving or dying is added to a saved list and kept.
+; A perk lost while everyone stays, such as an upgrade, is left alone.
+; A perk gained as a companion joins is listed too, so it can be switched off before they leave.
+;   CPS_MP = perk, CPS_MC = companion, CPS_MS = 1 being kept / 2 only listed so far / 0 replaced by an upgrade
+;   _CPSModOn = MCM toggle (all saved with the game). *_CPSModNm / *_CPSModSt = MCM name and visibility.
+;   *_CPSModIn = MCM hover text, with the full name of the mod.
+;   *_CPSModPg = which MCM pages have anything on them. 7 pages of 24, as the MCM allows 10 pages per mod.
+int iRow
+int iSlot
+int iSlots
+int iHere
+int iShow
+int iSeen
+int iPage
+int iNext
+int iSource
+float fJoin
+float fStep
+float fLeft
+float fWait
+ref rPerk
+ref rComp
+ref rGone
+ref rTeam
+array_var aTeam
+string_var sLabel
+string_var sTitle
+string_var sFrom
+
+Begin Function {}
+	if eval player.AuxVarGetFlt "*_CPSDyn"
+
+		; Seconds since the last check (60 frames ago), so the time limits do not depend on frame rate
+		fStep = GetSecondsPassed * 60
+		if eval fStep < 0.1
+			fStep = 0.1
+		elseif eval fStep > 2
+			fStep = 2
+		endif
+
+		; Has anyone left or died since the last check?
+		iRow = player.AuxVarSize "*CPS_TM"
+		while iRow > 0
+			iRow -= 1
+			rComp = player.AuxVarGetRef "*CPS_TM" iRow
+			if eval rComp
+				if eval (rComp.GetPlayerTeammate == 0) || rComp.GetDead
+					player.AuxVarSetFlt "*CPS_DP" 5
+					player.AuxVarSetRef "*CPS_DC" rComp
+				endif
+			endif
+		loop
+
+		; Has anyone joined? The first check after loading only takes note of who is there.
+		aTeam = player.GetTeammates
+		iRow = Ar_Size aTeam
+		while iRow > 0
+			iRow -= 1
+			rComp = aTeam[iRow]
+			iHere = 0
+			iSeen = player.AuxVarSize "*CPS_TM"
+			while iSeen > 0
+				iSeen -= 1
+				rTeam = player.AuxVarGetRef "*CPS_TM" iSeen
+				if eval rTeam == rComp
+					iHere = 1
+				endif
+			loop
+			if eval (iHere == 0) && (player.AuxVarGetFlt "*CPS_TI") && (rComp.GetDead == 0)
+				player.AuxVarSetFlt "*CPS_JN" 3
+				player.AuxVarSetRef "*CPS_JC" rComp
+			endif
+		loop
+		player.AuxVarSetFlt "*CPS_TI" 1
+		player.AuxVarErase "*CPS_TM"
+		iRow = Ar_Size aTeam
+		while iRow > 0
+			iRow -= 1
+			rComp = aTeam[iRow]
+			if eval rComp.GetDead == 0
+				player.AuxVarSetRef "*CPS_TM" rComp -1
+			endif
+		loop
+
+		; List the perks gained as they joined
+		fJoin = player.AuxVarGetFlt "*CPS_JN"
+		fWait = player.AuxVarGetFlt "*CPS_GW"
+		if eval fJoin > 0
+			rTeam = player.AuxVarGetRef "*CPS_JC"
+			iRow = player.AuxVarSize "*CPS_G"
+			while iRow > 0
+				iRow -= 1
+				rPerk = player.AuxVarGetRef "*CPS_G" iRow
+				iSlot = Call (CompileScript "CompanionPerksStay\FindSlot.gek") rPerk
+				if eval iSlot == (player.AuxVarSize "CPS_MP")
+					player.AuxVarSetRef "CPS_MP" rPerk iSlot
+					player.AuxVarSetFlt "_CPSModOn" 1 iSlot
+					player.AuxVarSetFlt "CPS_MS" 0 iSlot
+				endif
+				if eval (player.AuxVarGetFlt "CPS_MS" iSlot) == 0
+					player.AuxVarSetRef "CPS_MC" rTeam iSlot
+					player.AuxVarSetFlt "CPS_MS" 2 iSlot
+				endif
+			loop
+			player.AuxVarErase "*CPS_G"
+			player.AuxVarSetFlt "*CPS_JN" (fJoin - fStep)
+		endif
+		if eval fWait > 0
+			player.AuxVarSetFlt "*CPS_GW" (fWait - fStep)
+			if eval fWait <= fStep
+				player.AuxVarErase "*CPS_G"
+			endif
+		endif
+
+		; Decide what to do with the perks lost recently
+		fLeft = player.AuxVarGetFlt "*CPS_DP"
+		fWait = player.AuxVarGetFlt "*CPS_QW"
+		rGone = player.AuxVarGetRef "*CPS_DC"
+		iRow = player.AuxVarSize "*CPS_Q"
+		while iRow > 0
+			iRow -= 1
+			rPerk = player.AuxVarGetRef "*CPS_Q" iRow
+			iSlots = player.AuxVarSize "CPS_MP"
+			iSlot = Call (CompileScript "CompanionPerksStay\FindSlot.gek") rPerk
+			if eval fLeft > 0
+				if eval iSlot == iSlots
+					player.AuxVarSetRef "CPS_MP" rPerk iSlot
+					player.AuxVarSetFlt "_CPSModOn" 1 iSlot
+				endif
+				player.AuxVarSetRef "CPS_MC" rGone iSlot
+				player.AuxVarSetFlt "CPS_MS" 1 iSlot
+				player.AuxVarErase "*CPS_Q" iRow
+			elseif eval GetINIFloat ("AlwaysKeep:" + $rPerk) "CompanionPerksStay.ini"
+				if eval player.HasPerk rPerk == 0
+					player.AddPerk rPerk
+				endif
+				player.AuxVarErase "*CPS_Q" iRow
+			elseif eval fWait <= fStep
+				if eval iSlot < iSlots
+					player.AuxVarSetFlt "CPS_MS" 0 iSlot
+				endif
+				player.AuxVarErase "*CPS_Q" iRow
+			endif
+		loop
+		if eval fLeft > 0
+			player.AuxVarSetFlt "*CPS_DP" (fLeft - fStep)
+		endif
+		if eval fWait > 0
+			player.AuxVarSetFlt "*CPS_QW" (fWait - fStep)
+		endif
+	else
+		player.AuxVarErase "*CPS_TM"
+		player.AuxVarErase "*CPS_Q"
+		player.AuxVarErase "*CPS_G"
+		player.AuxVarSetFlt "*CPS_TI" 0
+	endif
+
+	; Apply the toggles to the saved list, and fill in the MCM page
+	iPage = 0
+	while iPage < 7
+		player.AuxVarSetFlt "*_CPSModPg" 0 iPage
+		iPage += 1
+	loop
+	iPage = 0
+	iNext = 24
+	iSlots = player.AuxVarSize "CPS_MP"
+	iSlot = 0
+	while iSlot < iSlots
+		rPerk = player.AuxVarGetRef "CPS_MP" iSlot
+		rComp = player.AuxVarGetRef "CPS_MC" iSlot
+		iShow = 0
+		iHere = 0
+		sLabel = " "
+		sTitle = " "
+		; The perk is empty if its mod was uninstalled
+		if eval rPerk
+			iShow = (player.AuxVarGetFlt "CPS_MS" iSlot) > 0
+			sLabel = $rPerk
+			if eval rComp
+				sLabel = $rComp + " - " + $rPerk
+				iHere = (rComp.GetPlayerTeammate) && (rComp.GetDead == 0)
+			endif
+		endif
+		if eval iShow
+			; Say which mod it is from. The companion's mod is used when the perk is from the base game.
+			iSource = GetSourceModIndex rPerk
+			if eval rComp && (iSource == 0)
+				iSource = GetSourceModIndex rComp
+				if eval iSource == 255
+					iSource = 0
+				endif
+			endif
+			sFrom = GetModName iSource 1
+			player.AuxVarSetStr "*_CPSModIn" ("From " + sFrom + ". Keep this mod companion's perk. This choice is stored in your save.") iSlot
+			sFrom = GetModName iSource
+			; Long names would run into the On/Off text
+			if eval (Sv_Length sFrom) > 24
+				sFrom = sFrom[0:21] + ".."
+			endif
+			sTitle = sLabel + " (" + sFrom + ")"
+		else
+			player.AuxVarSetStr "*_CPSModIn" " " iSlot
+		endif
+		if eval iSlot >= iNext
+			iPage += 1
+			iNext += 24
+		endif
+		if eval iShow && (iPage < 7)
+			player.AuxVarSetFlt "*_CPSModPg" 1 iPage
+		endif
+		player.AuxVarSetFlt "*_CPSModSt" iShow iSlot
+		player.AuxVarSetStr "*_CPSModNm" (sTitle) iSlot
+		if eval iShow && (iHere == 0) && (player.AuxVarGetFlt "CPS_MS" iSlot) == 1
+			if eval player.AuxVarGetFlt "_CPSModOn" iSlot
+				if eval player.HasPerk rPerk == 0
+					player.AddPerk rPerk
+					if eval player.AuxVarGetFlt "*_CPSMsg"
+						MessageEx "Perk retained: %z" sLabel
+					endif
+				endif
+			elseif eval player.HasPerk rPerk
+				player.RemovePerk rPerk
+			endif
+		endif
+		iSlot += 1
+	loop
+
+	aTeam = Ar_Null
+	sv_Destruct sLabel sTitle sFrom
+End

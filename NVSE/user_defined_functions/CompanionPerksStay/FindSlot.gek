@@ -1,0 +1,18 @@
+; Finds a perk in the saved mod companion list. Gives the list's size if it is not there.
+ref rFind
+ref rSlot
+int iPlace
+int iEnd
+
+Begin Function {rFind}
+	iEnd = player.AuxVarSize "CPS_MP"
+	iPlace = 0
+	while iPlace < iEnd
+		rSlot = player.AuxVarGetRef "CPS_MP" iPlace
+		if eval rSlot == rFind
+			break
+		endif
+		iPlace += 1
+	loop
+	SetFunctionValue iPlace
+End

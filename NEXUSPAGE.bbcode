@@ -4,26 +4,29 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 
 [b][color=#ff0000]⚠️ WARNING:[/color][/b] This mod is ESPless and does not edit any scripts, so dismissing companions will still show the perk-loss popup. The script automatically restores the perk afterward.
 
-[color=#f1c232]NOTE: [/color][color=#ffffff]Some perks after the companion has left make no sense as it relies of dialogue options but who doesn't like collecting them all.[/color]
+[color=#f1c232]NOTE: [/color][color=#ffffff]Some perks do little once the companion has left, because they rely on that companion's dialogue. But who doesn't like collecting them all?[/color]
 [line]
 
 [size=4][b]Features[/b][/size]
 [list]
 [*][b]Permanent Perks[/b] — Companion perks (Spotter, Whiskey Rose, Enhanced Sensors, etc.) are retained after dismissal.[/*]
+[*][b]Mod Companion Support[/b] — Perks from mod companions are kept automatically, with no patches. Exceptions can be listed in the INI.[/*]
+[*][b]Choose Your Perks[/b] — An on/off switch for every companion in the MCM, all on by default. Mod companion perks are added to the menu when you recruit them.[/*]
 [*][b]ESPless[/b] — No .esp or .esm required. Does not use a plugin slot.[/*]
-[*][b]Zero Performance Impact[/b] — Each companion is checked via a tiny, independent callback every ~1 second.[/*]
-[*][b]Safe & Clean[/b] — Install or uninstall at any point without corrupting saves.[/*]
+[*][b]Lightweight[/b] — A few small checks about once a second (adjustable).[/*]
+[*][b]Safe & Clean[/b] — Install or uninstall at any point.[/*]
 [*][b]Full DLC Support[/b] — Dead Money, Honest Hearts, Lonesome Road companions included.[/*]
 [*][b]Full TTW Support[/b] — All 8 Fallout 3 companions (Dogmeat, Jericho, Charon, Fawkes, Clover, Cross, RL-3, Butch) supported.[/*]
 [*][b]Branching Quest Perks[/b] — Tracks story-completion perks for Cass, Veronica, Raul, and both ED-E forms.[/*]
-[*][b]Smart Notifications[/b] — Shows a corner message when a perk is retained. Uses B42 Notify if installed, falls back to MessageEx otherwise.[/*]
-[*][b]INI Configurable[/b] — Toggle notifications and adjust check intervals.[/*]
-[*][b]Built-in Test Mode[/b] — Arms all retention flags, strips companion perks, then waits for CPS to restore them and prints a PASS/FAIL result for all 30 perks. Enable via the INI.[/*]
+[*][b]Optional Cheat[/b] — Unlock both quest path perks for Raul, Cass and Veronica. Off by default.[/*]
+[*][b]Smart Notifications[/b] — Shows a corner message when a perk is retained. B42 Notify restyles it if installed. Can be turned off.[/*]
+[*][b]Configurable[/b] — Toggle notifications and adjust the check interval, in game with MCM Extender or by editing the INI.[/*]
+[*][b]Built-in Test Mode[/b] — Arms all retention flags, strips companion perks, then waits for CPS to restore them and writes PASS/FAIL results to the console and a file. Enable via the INI. Do not save afterwards.[/*]
 [/list]
 
 [line]
 
-[size=4][b]Supported Companions (32 tracked perks)[/b][/size]
+[size=4][b]Supported Companions (30 tracked perks)[/b][/size]
 
 [b]Fallout: New Vegas - Source: [url=https://fallout.fandom.com/wiki/Fallout:_New_Vegas_perks#Companion_perks]Fallout Wiki[/url] [/b]
 [list]
@@ -34,7 +37,7 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 [*][b]Rex[/b] — [i]Search and Mark[/i][/*]
 [*][b]ED-E (Base & Upgraded)[/b] — [i]Enhanced Sensors[/i] [i](Tracks all 3 upgrade forms: EDE 1Ref/2Ref/3Ref)[/i][/*]
 [*][b]Lily[/b] — [i]Stealth Girl[/i][/*]
-[*][b]Raul[/b] — [i]Regular Maintenance[/i] / [i]Full Maintenance[/i] / [i]Old Vaquero[/i] [i](Tracks all 3 quest perk outcomes)[/i][/*]
+[*][b]Raul[/b] — [i]Regular Maintenance[/i] / [i]Full Maintenance[/i] / [i]Old Vaquero[/i] [i](Full Maintenance correctly replaces Regular Maintenance)[/i][/*]
 [/list]
 
 [b]Official DLCs - Source: [/b][url=https://fallout.fandom.com/wiki/Fallout:_New_Vegas_perks#Companion_perks]Fallout Wiki[/url]
@@ -62,17 +65,55 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 
 [line]
 
+[size=4][b]Tested Mod Companions[/b][/size]
+
+Mod companions are detected as you play, so there is no fixed list. These 62 perks from 26 mods were checked in game by simulating each companion being hired and dismissed, using the real companion and perk from each mod. Their own dialogue was not played through.
+
+[list]
+[*][b]A World of Pain (Fallout 3)[/b] — The Warden, Vonda[/*]
+[*][b]Antagonizer Companion[/b] — Tanya Christoff[/*]
+[*][b]Bad Mothafucka[/b] — Bad Mothafucka[/*]
+[*][b]Beyond Boulder Dome[/b] — Deadpan, Emaciated Cat[/*]
+[*][b]Coral Fang - RAIDER Companion Mod[/b] — Harli[/*]
+[*][b]Cure For The Twitch - FIEND Companion Mod[/b] — Twitch[/*]
+[*][b]Delilah - Mojave MD[/b] — Delilah[/*]
+[*][b]Eliza[/b] — Eliza[/*]
+[*][b]Fallout: New California[/b] — ALPHA, B-6-RK[/*]
+[*][b]Into The Deep[/b] — Coco[/*]
+[*][b]Moira Companion[/b] — Moira Brown[/*]
+[*][b]New Vegas Bounties III[/b] — Cooper, Ford[/*]
+[*][b]New Vegas Uncut 6 - If It Wasn't For Betsy[/b] — Betsy[/*]
+[*][b]Russell[/b] — Russell[/*]
+[*][b]Sev's Booze & Whores - RAIDER Quest Mod[/b] — Roxy[/*]
+[*][b]Sunny Smiles Companion[/b] — Cheyenne, Sunny Smiles[/*]
+[*][b]Tales of New Reno - Episode One[/b] — Emma, Vincenzo[/*]
+[*][b]Tales of New Reno - Episode Two[/b] — Buddy, Declan, Luke, Olivia, Paladin Lucifer[/*]
+[*][b]Tales of New Reno - Episode Zero[/b] — Andrea Brunton, Anne Potts, Ava Johnson, Brianna Potts, Darry Potts, Doug, Silas[/*]
+[*][b]The Depths of Depravity[/b] — Charlie[/*]
+[*][b]The Frontier[/b] — America, Donovan, Injured Woman, Lot, Scrapz, Skitters, The Hanged Man, Wrench[/*]
+[*][b]The North Road Remastered[/b] — Todd[/*]
+[*][b]Three Men - Three Quests[/b] — Mike's Outcast[/*]
+[*][b]Vulpes Inculta Companion[/b] — Vulpes Inculta[/*]
+[*][b]We Want More (WWM)[/b] — Andrew, Doctor Schweitzer, Douglas, Gary Le, Lee, Mister Handy, Phil, Rizzo, Ryder, Stephen, T.I.M.[/*]
+[*][b]Willow[/b] — Willow[/*]
+[/list]
+
+A companion mod that is not listed should still work if it uses the game's normal teammate system. If one does not, please report it.
+
+[line]
+
 [size=4][b]Requirements[/b][/size]
 [list]
-[*][url=https://github.com/xNVSE/xNVSE]xNVSE[/url] v6.1.0+[/*]
+[*][url=https://github.com/xNVSE/xNVSE]xNVSE[/url] v6.3.0+[/*]
 [*][url=https://www.nexusmods.com/newvegas/mods/58277]JIP LN NVSE Plugin[/url] v56.00+[/*]
-[*][url=https://www.nexusmods.com/newvegas/mods/66970]JohnnyGuitar NVSE[/url] v4.00+[/*]
+[*][url=https://www.nexusmods.com/newvegas/mods/66927]JohnnyGuitar NVSE[/url] v4.00+[/*]
 [/list]
 
 [b]Optional:[/b]
 [list]
-[*][url=https://www.nexusmods.com/newvegas/mods/80868]B42 Notify[/url] — For Skyrim-style corner notifications instead of MessageEx popups.[/*]
-[*][url=https://www.nexusmods.com/newvegas/mods/77650]Tale of Two Wastelands[/url] — Required for Fallout 3 companion support.[/*]
+[*][url=https://www.nexusmods.com/newvegas/mods/93642]MCM Extender[/url] — Recommended. Change settings in game. Without it, edit the INI.[/*]
+[*][url=https://www.nexusmods.com/newvegas/mods/80085]B42 Notify[/url] — For Skyrim-style corner notifications instead of MessageEx popups.[/*]
+[*][url=https://taleoftwowastelands.com/]Tale of Two Wastelands[/url] — Required for Fallout 3 companion support.[/*]
 [/list]
 
 [line]
@@ -92,21 +133,53 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 
 [line]
 
+[size=4][b]Updating from 1.x[/b][/size]
+[list]
+[*]Install over the old version and replace all files. No clean save is needed.[/*]
+[*]If Raul's Regular and Full Maintenance had stacked, this is repaired when you load your save.[/*]
+[*]Replacing the INI resets your settings to the defaults.[/*]
+[*]Version 2.0 needs xNVSE 6.3.0 or newer.[/*]
+[/list]
+
+[line]
+
 [size=4][b]Configuration[/b][/size]
 
-Edit [font=Courier New]config/CompanionPerksStay.ini[/font]:
+With MCM Extender installed, use the Mod Configuration Menu in game. Otherwise, edit [font=Courier New]config/CompanionPerksStay.ini[/font]:
 
 [code]
 [Settings]
 ; Show corner notifications when a perk is retained (1 = on, 0 = off)
 bShowNotifications = 1
 
-; Frames between perk checks (300 = ~5 seconds at 60 FPS)
-iCheckInterval = 300
+; Frames between perk checks (60 = ~1 second at 60 FPS). Applied when a save is loaded.
+iCheckInterval = 60
+
+; Also keep perks from mod companions (1 = on, 0 = off)
+bModCompanions = 1
+
+[Retain]
+; Which companions' perks to keep (1 = keep, 0 = normal game behaviour). One line per companion.
+Boone = 1
+; ...
+
+[Exclude]
+; Mod companion perks that should not be kept, by in-game perk name
+; Silver Tongue = 1
+
+[AlwaysKeep]
+; Perks to give back whenever they are removed, for mod companions that are not detected.
+; Do not list a perk that gets replaced by an upgrade.
+; The Dog Trick = 1
+
+[Cheats]
+; Once you earn one of a companion's quest perks, also unlock the one from the other path
+bUnlockBothPaths = 0
 
 [Testing]
 ; Run the built-in perk retention test (set to 1, load save, check console with ~)
-; Arms all AuxVars, strips perks, waits for CPS to restore them, then prints PASS/FAIL.
+; Marks every perk as earned, strips them, waits for CPS to restore them, then prints PASS/FAIL.
+; Do not save afterwards.
 ; Set back to 0 to reset.
 bTestMode = 0[/code]
 
@@ -114,16 +187,26 @@ bTestMode = 0[/code]
 
 [size=4][b]Compatibility[/b][/size]
 [list]
-[*]Compatible with [b]all[/b] companion mods (including JIP Companions Command & Control).[/*]
-[*]Compatible with all perk overhauls and gameplay mods.[/*]
+[*]Compatible with companion mods that use the game's normal teammate system, and with JIP Companions Command & Control.[/*]
+[*]Should work with perk overhauls and gameplay mods. Results may differ if an overhaul replaces the companion perks themselves.[/*]
 [*]Fully compatible with Tale of Two Wastelands and all official DLCs.[/*]
 [*]No ESP means no plugin conflicts and no load order concerns.[/*]
 [/list]
 
 [line]
 
+[size=4][b]Known Limits[/b][/size]
+[list]
+[*]Mod companions you had already hired before installing are only added to the menu once they leave. Their perk is still kept.[/*]
+[*]Up to 168 mod companion perks get a menu switch. Any beyond that are still kept.[/*]
+[*]Keeping a mod companion's perk after they die is built in, but has not been confirmed in game yet.[/*]
+[*]A mod companion that does not use the game's normal teammate system will not be detected. Add its perk to [font=Courier New][AlwaysKeep][/font] in the INI.[/*]
+[/list]
+
+[line]
+
 [size=4][b]Uninstallation[/b][/size]
-Simply disable or delete the mod. No save cleaning required, auxiliary variables are automatically cleared on the next save load.
+Simply disable or delete the mod. Perks you have already retained stay on your character. A few small tracking variables also stay in the save, and do nothing without the mod.
 
 [line]
 
