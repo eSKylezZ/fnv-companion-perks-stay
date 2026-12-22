@@ -23,11 +23,55 @@ Keeps companion perks active permanently once you've recruited them, even after 
 2. **Mod Manager (Recommended):** Install the ZIP archive using Mod Organizer 2 or Vortex, then enable the mod. (No load order sorting is necessary as there is no plugin file.)
 3. **Manual:** Extract the contents of the archive directly into your Fallout New Vegas `Data` folder.
 
-### Option 2: Download as ZIP from GitHub
+### Option 2: GitHub
 
-1. Click the green **Code** button at the top of this repository and select **Download ZIP**.
-2. **Mod Manager (Recommended):** Install the downloaded ZIP archive using Mod Organizer 2 or Vortex, then enable the mod. (No load order sorting is necessary as there is no plugin file.)
-3. **Manual:** Extract the contents of the archive directly into your Fallout New Vegas `Data` folder.
+1. Download the mod's ZIP from the [Releases page](https://github.com/eSKylezZ/fnv-companion-perks-stay/releases), if one is available there, and install it the same way as above.
+2. Avoid the green **Code > Download ZIP** button. It puts everything inside an extra folder, so mod managers and manual installs will not find the files.
+
+### Updating from 1.x
+
+* Install over the old version and replace all files. No clean save is needed.
+* If Raul's Regular and Full Maintenance had stacked, this is repaired when you load your save.
+* Replacing the INI resets your settings to the defaults.
+* Version 2.0 needs xNVSE 6.3.0 or newer.
+
+---
+
+## Supported Companions (30 tracked perks)
+
+### Fallout: New Vegas
+
+* **Boone** — *Spotter*
+* **Cass** — *Whiskey Rose* / *Calm Heart* / *Hand of Vengeance*
+* **Arcade** — *Better Healing*
+* **Veronica** — *Scribe Assistant* / *Bonds of Steel* / *Causeless Rebel*
+* **Rex** — *Search and Mark*
+* **ED-E (Base & Upgraded)** — *Enhanced Sensors* *(Tracks all 3 upgrade forms: EDE 1Ref/2Ref/3Ref)*
+* **Lily** — *Stealth Girl*
+* **Raul** — *Regular Maintenance* / *Full Maintenance* / *Old Vaquero* *(Full Maintenance correctly replaces Regular Maintenance)*
+
+### Official DLCs
+
+* **Dean Domino** — *Unclean Living* (Dead Money)
+* **Dog/God** — *In My Footsteps* (Dead Money)
+* **Christine** — *Signal Interference* (Dead Money)
+* **Joshua Graham** — *Way of the Canaanite* (Honest Hearts)
+* **Waking Cloud** — *Quiet As The Waters* (Honest Hearts)
+* **Follows-Chalk** — *Well-Stacked Cairns* (Honest Hearts)
+* **ED-E (Lonesome Road)** — *Camarader-E* / *Enhanced Sensors* (Lonesome Road)
+
+### Tale of Two Wastelands (Fallout 3)
+
+* **Dogmeat** — *Man's Best Friend*
+* **Charon** — *The Contract*
+* **Fawkes** — *Over-Compensation*
+* **Jericho** — *Scrappy Survivor*
+* **Clover** — *Get Lucky*
+* **Star Paladin Cross** — *Second Skin*
+* **Sergeant RL-3** — *Drill Sergeant*
+* **Butch DeLoria** — *Tunnel Snakes Rule*
+
+Mod companions are supported too, see below.
 
 ---
 
@@ -50,6 +94,15 @@ bModCompanions = 1
 ; Which companions' perks to keep (1 = keep, 0 = normal game behaviour). One line per companion.
 Boone = 1
 ; ...
+
+[Exclude]
+; Mod companion perks that should not be kept, by in-game perk name
+; Silver Tongue = 1
+
+[AlwaysKeep]
+; Perks to give back whenever they are removed, for mod companions that are not detected.
+; Do not list a perk that gets replaced by an upgrade.
+; The Dog Trick = 1
 
 [Cheats]
 ; Once you earn one of a companion's quest perks, also unlock the one from the other path
@@ -106,8 +159,24 @@ Mod companions are detected as you play, so there is no fixed list. These 62 per
 ## Compatibility
 
 * Fully compatible with **Tale of Two Wastelands (TTW)** and all official DLCs.
-* Compatible with all companion command and overhaul mods (e.g., *JIP Companions Command & Control*).
+* Compatible with companion mods that use the game's normal teammate system, and with *JIP Companions Command & Control*.
+* Should work with perk overhauls. Results may differ if an overhaul replaces the companion perks themselves.
 * Can be installed or uninstalled mid-playthrough. Perks already retained stay on your character after uninstalling.
+
+---
+
+## Known Limits
+
+* Mod companions you had already hired before installing are only added to the menu once they leave. Their perk is still kept.
+* Up to 168 mod companion perks get a menu switch. Any beyond that are still kept.
+* Keeping a mod companion's perk after they die is built in, but has not been confirmed in game yet.
+* A mod companion that does not use the game's normal teammate system will not be detected. Add its perk to `[AlwaysKeep]` in the INI.
+
+---
+
+## Uninstalling
+
+Disable or delete the mod. Perks you have already retained stay on your character. A few small tracking variables also stay in the save, and do nothing without the mod.
 
 ---
 
