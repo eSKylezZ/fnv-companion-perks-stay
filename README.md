@@ -9,6 +9,7 @@ Keeps companion perks active permanently once you've recruited them, even after 
 * [JohnnyGuitar NVSE](https://www.nexusmods.com/newvegas/mods/66927) (v4.00 or newer)
 
 ### Optional
+* [MCM Extender](https://www.nexusmods.com/newvegas/mods/93642) (recommended, for changing settings in game; without it, edit the INI)
 * [B42 Notify](https://www.nexusmods.com/newvegas/mods/80085) (for corner message popups)
 * [Tale of Two Wastelands](https://taleoftwowastelands.com/) (required for Fallout 3 companion support)
 
@@ -30,20 +31,20 @@ Keeps companion perks active permanently once you've recruited them, even after 
 
 ---
 
-## INI Settings
+## Settings
 
-You can configure options in `config/CompanionPerksStay.ini`:
+With [MCM Extender](https://www.nexusmods.com/newvegas/mods/93642) installed, change these in game from the Mod Configuration Menu. Otherwise, edit `config/CompanionPerksStay.ini`:
 
 ```ini
 [Settings]
 ; Show corner notifications when a perk is retained (1 = on, 0 = off)
 bShowNotifications = 1
 
-; Check interval in frames (300 frames is roughly 5 seconds at 60 FPS)
-iCheckInterval = 300
+; Check interval in frames (60 frames is roughly 1 second at 60 FPS). Applied when a save is loaded.
+iCheckInterval = 60
 
 [Testing]
-; Force-hire and teleport all 28 companions to the player on load
+; Testing only: marks every perk as earned, strips them, then prints PASS/FAIL. Do not save afterwards.
 bTestMode = 0
 ```
 
@@ -53,7 +54,7 @@ bTestMode = 0
 
 * Fully compatible with **Tale of Two Wastelands (TTW)** and all official DLCs.
 * Compatible with all companion command and overhaul mods (e.g., *JIP Companions Command & Control*).
-* Completely safe to install or uninstall mid-playthrough.
+* Can be installed or uninstalled mid-playthrough. Perks already retained stay on your character after uninstalling.
 
 ---
 

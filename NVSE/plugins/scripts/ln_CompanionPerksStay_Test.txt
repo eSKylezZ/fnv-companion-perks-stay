@@ -1,0 +1,195 @@
+; ln_CompanionPerksStay_Test.txt
+; CPS Test - set [Testing] bTestMode = 1 in CompanionPerksStay.ini, then load a save.
+;   1. Marks every perk as earned and strips them all (as if everyone was dismissed)
+;   2. Waits for the main script to restore them
+;   3. Prints PASS/FAIL per perk to the console, and writes them to
+;      Data/config/CompanionPerksStay_TestResults.ini (MO2: in the overwrite folder)
+; Raul's and Cass's replaced perks are armed too, and must NOT end up alongside their upgrades.
+; WARNING: do not save afterwards. This marks every perk as earned.
+
+float fWait
+float fNeeded
+ref rPerk
+int iIdx
+
+if eval (GetINIFloat "Testing:bTestMode" "CompanionPerksStay.ini") == 0
+    return
+endif
+
+print "=== CPS TEST: Arming flags and stripping perks. DO NOT SAVE. ==="
+player.AuxVarErase "*CPS_T"
+player.AuxVarSetFlt "*CPS_F" 0
+SetINIString "Summary:Status" "Started, not finished" "CompanionPerksStay_TestResults.ini"
+player.AuxVarSetFlt "CPS_Bo" 1
+player.AuxVarSetFlt "CPS_Ca" 1
+player.AuxVarSetFlt "CPS_CV" 1
+player.AuxVarSetFlt "CPS_Ar" 1
+player.AuxVarSetFlt "CPS_Ve" 1
+player.AuxVarSetFlt "CPS_VB" 1
+player.AuxVarSetFlt "CPS_VC" 1
+player.AuxVarSetFlt "CPS_Rx" 1
+player.AuxVarSetFlt "CPS_Ed" 1
+player.AuxVarSetFlt "CPS_Li" 1
+player.AuxVarSetFlt "CPS_RR" 1
+player.AuxVarSetFlt "CPS_RF" 1
+player.AuxVarSetFlt "CPS_RO" 1
+player.AuxVarSetFlt "CPS_De" 1
+player.AuxVarSetFlt "CPS_Dg" 1
+player.AuxVarSetFlt "CPS_Ch" 1
+player.AuxVarSetFlt "CPS_JG" 1
+player.AuxVarSetFlt "CPS_WC" 1
+player.AuxVarSetFlt "CPS_FC" 1
+player.AuxVarSetFlt "CPS_EL" 1
+player.AuxVarSetFlt "CPS_EE" 1
+player.AuxVarSetFlt "CPS_Dm" 1
+player.AuxVarSetFlt "CPS_Cn" 1
+player.AuxVarSetFlt "CPS_Fw" 1
+player.AuxVarSetFlt "CPS_Je" 1
+player.AuxVarSetFlt "CPS_Cl" 1
+player.AuxVarSetFlt "CPS_Cr" 1
+player.AuxVarSetFlt "CPS_RL" 1
+player.AuxVarSetFlt "CPS_Bu" 1
+player.AuxVarSetFlt "CPS_CC" 1
+
+; Perks expected to be restored
+player.AuxVarSetRef "*CPS_T" Spotting -1
+player.AuxVarSetRef "*CPS_T" WhiskeyRose -1
+player.AuxVarSetRef "*CPS_T" HandOfVengeance -1
+player.AuxVarSetRef "*CPS_T" BetterHealing -1
+player.AuxVarSetRef "*CPS_T" ScribeAssistant -1
+player.AuxVarSetRef "*CPS_T" BondsOfSteel -1
+player.AuxVarSetRef "*CPS_T" CauselessRebel -1
+player.AuxVarSetRef "*CPS_T" SearchAndMark -1
+player.AuxVarSetRef "*CPS_T" EnhancedSensors -1
+player.AuxVarSetRef "*CPS_T" StealthGirl -1
+player.AuxVarSetRef "*CPS_T" FullMaintenance -1
+player.AuxVarSetRef "*CPS_T" OldVaquero -1
+set rPerk to GetFormFromMod "DeadMoney.esm" "8A2F"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "DeadMoney.esm" "13B26"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "DeadMoney.esm" "8A2E"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "HonestHearts.esm" "B2F5"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "HonestHearts.esm" "B2F7"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "HonestHearts.esm" "B2F6"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "LonesomeRoad.esm" "C61F"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "LonesomeRoad.esm" "DF65"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7E99"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7EA0"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9B"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9F"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9E"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9C"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "7E9A"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+set rPerk to GetFormFromMod "TaleOfTwoWastelands.esm" "9089"
+if eval rPerk
+    player.AuxVarSetRef "*CPS_T" rPerk -1
+endif
+
+; Strip them
+player.RemovePerk RegularMaintenance
+player.RemovePerk CalmHeart
+set iIdx to player.AuxVarSize "*CPS_T"
+while iIdx > 0
+    set iIdx to iIdx - 1
+    set rPerk to player.AuxVarGetRef "*CPS_T" iIdx
+    player.RemovePerk rPerk
+loop
+
+; Allow at least three check intervals (at 60 FPS)
+set fWait to GetINIFloat "Testing:iTestWait" "CompanionPerksStay.ini"
+set fNeeded to GetINIFloat "Settings:iCheckInterval" "CompanionPerksStay.ini"
+set fNeeded to fNeeded / 20
+if eval fWait < fNeeded
+    set fWait to fNeeded
+endif
+if eval fWait < 5
+    set fWait to 5
+endif
+
+CallAfterSeconds fWait (begin function {}
+int iNum = player.AuxVarSize "*CPS_T"
+int iFail = 0
+string_var sLine
+print "=== CPS TEST: Results ==="
+while iNum > 0
+iNum -= 1
+ref rCheck = player.AuxVarGetRef "*CPS_T" iNum
+if eval player.HasPerk rCheck
+sLine = "PASS - " + $rCheck
+else
+sLine = "FAIL - " + $rCheck
+iFail += 1
+endif
+print sLine
+SetINIString ("Perks:" + $iNum) (sLine) "CompanionPerksStay_TestResults.ini"
+loop
+sv_Destruct sLine
+player.AuxVarSetFlt "*CPS_F" iFail
+end) 0
+
+CallAfterSeconds fWait (begin function {}
+string_var sSwap = "PASS"
+if eval player.HasPerk RegularMaintenance
+sSwap = "FAIL"
+endif
+print sSwap + " - Raul: maintenance perks do not stack"
+SetINIString "Replaced:Raul" (sSwap) "CompanionPerksStay_TestResults.ini"
+sSwap = "PASS"
+if eval player.HasPerk CalmHeart
+sSwap = "FAIL"
+endif
+print sSwap + " - Cass: Calm Heart stays replaced"
+SetINIString "Replaced:Cass" (sSwap) "CompanionPerksStay_TestResults.ini"
+sv_Destruct sSwap
+end) 0
+
+CallAfterSeconds fWait (begin function {}
+SetINIFloat "Summary:PerksTested" (player.AuxVarSize "*CPS_T") "CompanionPerksStay_TestResults.ini"
+SetINIFloat "Summary:PerksFailed" (player.AuxVarGetFlt "*CPS_F") "CompanionPerksStay_TestResults.ini"
+SetINIString "Summary:Status" "Complete" "CompanionPerksStay_TestResults.ini"
+print "=== CPS TEST: Complete. Set bTestMode = 0 and reload an earlier save. ==="
+end) 0

@@ -1,0 +1,66 @@
+{
+	"modName": "CompanionPerksStay",
+	"displayName": "Companion Perks Stay",
+	"description": "Keeps companion perks after dismissal",
+	"saveFile": "CompanionPerksStay.ini",
+	"minMCMVersion": 1.0,
+	"minModVersion": 1.0,
+	"requirements": [
+		{
+			"type": "file",
+			"file": "NVSE/plugins/scripts/ln_CompanionPerksStay.txt"
+		}
+	],
+	"submenus": {
+		"1": {
+			"listTitle": "Settings",
+			"pageTitle": "Settings",
+			"columns": 1,
+			"enable": 1,
+			"active": 1,
+			"options": {
+				"1": {
+					"title": "Show Notifications",
+					"type": 1,
+					"enable": 1,
+					"mouse": "Show a corner message when a companion perk is retained.",
+					"vars": [
+						{
+							"form": "PlayerRef",
+							"auxVar": "*_CPSMsg",
+							"key": 0,
+							"default": 1.0,
+							"configINI": "Settings:bShowNotifications"
+						}
+					],
+					"strings": [
+						"Off",
+						"On"
+					]
+				},
+				"2": {
+					"title": "Check Interval",
+					"type": 2.5,
+					"enable": 1,
+					"mouse": "Frames between perk checks. Takes effect the next time you load a save.",
+					"vars": [
+						{
+							"form": "PlayerRef",
+							"auxVar": "*_CPSInt",
+							"key": 0,
+							"default": 60.0,
+							"configINI": "Settings:iCheckInterval"
+						}
+					],
+					"scale": {
+						"valueDecimal": 0,
+						"valueIncrement": 10,
+						"valueMin": 10,
+						"valueMax": 600
+					},
+					"suffix": " frames"
+				}
+			}
+		}
+	}
+}

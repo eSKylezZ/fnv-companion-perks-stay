@@ -1,5 +1,22 @@
 # Changelog
 
+## Version 1.2
+
+**Bug fixes:**
+- Fixed Raul's Regular Maintenance and Full Maintenance stacking, which made gear wear at half the intended rate after his upgrade. Affected saves are repaired automatically on load.
+- Fixed the mod not running on a new game until a save was loaded. The scripts now use the `ln_` prefix.
+- Fixed Cass - Calm Heart tracking `CalmHeartPerk` instead of `CalmHeart`, the perk the game actually gives the player. It is not restored once Hand of Vengeance replaces it.
+- Fixed ED-E (Lonesome Road) - Camarader-E being granted as soon as ED-E joined, instead of once earned.
+- `bShowNotifications` and `iCheckInterval` now work. Previously neither was read.
+
+**New:**
+- Optional in-game settings menu through MCM Extender. No plugin needed, and the INI still works without it.
+
+**Changes:**
+- The default `iCheckInterval` is now 60 frames, matching how often the mod was already checking.
+- Rewrote the test script. It now runs in one load, checks that replaced perks do not stack, and writes the results to `config/CompanionPerksStay_TestResults.ini`.
+- The old `gl_` scripts are now empty stubs, so updating over 1.1 cannot leave the old version running.
+
 ## Version 1.1
 
 Perk ID audit pass — all form IDs verified by directly scanning the relevant ESM/ESP files.

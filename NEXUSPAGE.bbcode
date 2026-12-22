@@ -11,14 +11,14 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 [list]
 [*][b]Permanent Perks[/b] — Companion perks (Spotter, Whiskey Rose, Enhanced Sensors, etc.) are retained after dismissal.[/*]
 [*][b]ESPless[/b] — No .esp or .esm required. Does not use a plugin slot.[/*]
-[*][b]Zero Performance Impact[/b] — Each companion is checked via a tiny, independent callback every ~1 second.[/*]
-[*][b]Safe & Clean[/b] — Install or uninstall at any point without corrupting saves.[/*]
+[*][b]Zero Performance Impact[/b] — Each companion is checked via a tiny, independent callback every ~1 second (adjustable).[/*]
+[*][b]Safe & Clean[/b] — Install or uninstall at any point.[/*]
 [*][b]Full DLC Support[/b] — Dead Money, Honest Hearts, Lonesome Road companions included.[/*]
 [*][b]Full TTW Support[/b] — All 8 Fallout 3 companions (Dogmeat, Jericho, Charon, Fawkes, Clover, Cross, RL-3, Butch) supported.[/*]
 [*][b]Branching Quest Perks[/b] — Tracks story-completion perks for Cass, Veronica, Raul, and both ED-E forms.[/*]
-[*][b]Smart Notifications[/b] — Shows a corner message when a perk is retained. Uses B42 Notify if installed, falls back to MessageEx otherwise.[/*]
-[*][b]INI Configurable[/b] — Toggle notifications and adjust check intervals.[/*]
-[*][b]Built-in Test Mode[/b] — Arms all retention flags, strips companion perks, then waits for CPS to restore them and prints a PASS/FAIL result for all 30 perks. Enable via the INI.[/*]
+[*][b]Smart Notifications[/b] — Shows a corner message when a perk is retained. B42 Notify restyles it if installed. Can be turned off.[/*]
+[*][b]Configurable[/b] — Toggle notifications and adjust the check interval, in game with MCM Extender or by editing the INI.[/*]
+[*][b]Built-in Test Mode[/b] — Arms all retention flags, strips companion perks, then waits for CPS to restore them and writes PASS/FAIL results to the console and a file. Enable via the INI. Do not save afterwards.[/*]
 [/list]
 
 [line]
@@ -34,7 +34,7 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 [*][b]Rex[/b] — [i]Search and Mark[/i][/*]
 [*][b]ED-E (Base & Upgraded)[/b] — [i]Enhanced Sensors[/i] [i](Tracks all 3 upgrade forms: EDE 1Ref/2Ref/3Ref)[/i][/*]
 [*][b]Lily[/b] — [i]Stealth Girl[/i][/*]
-[*][b]Raul[/b] — [i]Regular Maintenance[/i] / [i]Full Maintenance[/i] / [i]Old Vaquero[/i] [i](Tracks all 3 quest perk outcomes)[/i][/*]
+[*][b]Raul[/b] — [i]Regular Maintenance[/i] / [i]Full Maintenance[/i] / [i]Old Vaquero[/i] [i](Full Maintenance correctly replaces Regular Maintenance)[/i][/*]
 [/list]
 
 [b]Official DLCs - Source: [/b][url=https://fallout.fandom.com/wiki/Fallout:_New_Vegas_perks#Companion_perks]Fallout Wiki[/url]
@@ -66,12 +66,13 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 [list]
 [*][url=https://github.com/xNVSE/xNVSE]xNVSE[/url] v6.1.0+[/*]
 [*][url=https://www.nexusmods.com/newvegas/mods/58277]JIP LN NVSE Plugin[/url] v56.00+[/*]
-[*][url=https://www.nexusmods.com/newvegas/mods/66970]JohnnyGuitar NVSE[/url] v4.00+[/*]
+[*][url=https://www.nexusmods.com/newvegas/mods/66927]JohnnyGuitar NVSE[/url] v4.00+[/*]
 [/list]
 
 [b]Optional:[/b]
 [list]
-[*][url=https://www.nexusmods.com/newvegas/mods/80868]B42 Notify[/url] — For Skyrim-style corner notifications instead of MessageEx popups.[/*]
+[*][url=https://www.nexusmods.com/newvegas/mods/93642]MCM Extender[/url] — Recommended. Change settings in game. Without it, edit the INI.[/*]
+[*][url=https://www.nexusmods.com/newvegas/mods/80085]B42 Notify[/url] — For Skyrim-style corner notifications instead of MessageEx popups.[/*]
 [*][url=https://www.nexusmods.com/newvegas/mods/77650]Tale of Two Wastelands[/url] — Required for Fallout 3 companion support.[/*]
 [/list]
 
@@ -94,19 +95,20 @@ A lightweight, plugin-free mod that permanently retains companion perks after di
 
 [size=4][b]Configuration[/b][/size]
 
-Edit [font=Courier New]config/CompanionPerksStay.ini[/font]:
+With MCM Extender installed, use the Mod Configuration Menu in game. Otherwise, edit [font=Courier New]config/CompanionPerksStay.ini[/font]:
 
 [code]
 [Settings]
 ; Show corner notifications when a perk is retained (1 = on, 0 = off)
 bShowNotifications = 1
 
-; Frames between perk checks (300 = ~5 seconds at 60 FPS)
-iCheckInterval = 300
+; Frames between perk checks (60 = ~1 second at 60 FPS). Applied when a save is loaded.
+iCheckInterval = 60
 
 [Testing]
 ; Run the built-in perk retention test (set to 1, load save, check console with ~)
-; Arms all AuxVars, strips perks, waits for CPS to restore them, then prints PASS/FAIL.
+; Marks every perk as earned, strips them, waits for CPS to restore them, then prints PASS/FAIL.
+; Do not save afterwards.
 ; Set back to 0 to reset.
 bTestMode = 0[/code]
 
@@ -123,7 +125,7 @@ bTestMode = 0[/code]
 [line]
 
 [size=4][b]Uninstallation[/b][/size]
-Simply disable or delete the mod. No save cleaning required, auxiliary variables are automatically cleared on the next save load.
+Simply disable or delete the mod. Perks you have already retained stay on your character. A few small tracking variables also stay in the save, and do nothing without the mod.
 
 [line]
 
